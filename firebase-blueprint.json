@@ -1,0 +1,497 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private player account and wallet state stored per user UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "chips": {
+          "type": "number"
+        },
+        "totalWon": {
+          "type": "number"
+        },
+        "totalLost": {
+          "type": "number"
+        },
+        "gamesPlayed": {
+          "type": "number"
+        },
+        "wins": {
+          "type": "number"
+        },
+        "losses": {
+          "type": "number"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["player", "admin"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "banned"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "department",
+        "chips",
+        "totalWon",
+        "totalLost",
+        "gamesPlayed",
+        "wins",
+        "losses",
+        "role",
+        "status",
+        "createdAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII player ranking and chip stats projection for live leaderboard and casino totals.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "chips": {
+          "type": "number"
+        },
+        "totalWon": {
+          "type": "number"
+        },
+        "totalLost": {
+          "type": "number"
+        },
+        "gamesPlayed": {
+          "type": "number"
+        },
+        "wins": {
+          "type": "number"
+        },
+        "losses": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "banned"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "department",
+        "chips",
+        "totalWon",
+        "totalLost",
+        "gamesPlayed",
+        "wins",
+        "losses",
+        "status",
+        "updatedAt"
+      ]
+    },
+    "Game": {
+      "title": "Game",
+      "description": "Completed casino round outcome and payout record.",
+      "type": "object",
+      "properties": {
+        "gameId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gameType": {
+          "type": "string",
+          "enum": ["BLACKJACK", "ROULETTE", "DICE", "COIN_FLIP"]
+        },
+        "betAmount": {
+          "type": "number"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["WIN", "LOSS", "PUSH", "BLACKJACK"]
+        },
+        "payout": {
+          "type": "number"
+        },
+        "profit": {
+          "type": "number"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "serverSignature": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "gameId",
+        "playerId",
+        "gameType",
+        "betAmount",
+        "outcome",
+        "payout",
+        "profit",
+        "summary",
+        "serverSignature",
+        "createdAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Immutable virtual chip wallet ledger entry.",
+      "type": "object",
+      "properties": {
+        "transactionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["STARTING_BONUS", "BET", "WIN", "REFUND", "ADMIN_ADJUSTMENT"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "previousBalance": {
+          "type": "number"
+        },
+        "newBalance": {
+          "type": "number"
+        },
+        "gameId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "transactionId",
+        "playerId",
+        "type",
+        "amount",
+        "previousBalance",
+        "newBalance",
+        "gameId",
+        "note",
+        "createdAt"
+      ]
+    },
+    "CasinoTable": {
+      "title": "CasinoTable",
+      "description": "Shared casino game lobby table with real-time occupancy and limits.",
+      "type": "object",
+      "properties": {
+        "tableId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "gameType": {
+          "type": "string",
+          "enum": ["BLACKJACK", "ROULETTE", "DICE", "COIN_FLIP"]
+        },
+        "maxPlayers": {
+          "type": "number"
+        },
+        "currentPlayers": {
+          "type": "number"
+        },
+        "minBet": {
+          "type": "number"
+        },
+        "maxBet": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["AVAILABLE", "ACTIVE", "FULL", "DISABLED"]
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "tableId",
+        "name",
+        "gameType",
+        "maxPlayers",
+        "currentPlayers",
+        "minBet",
+        "maxBet",
+        "status",
+        "enabled"
+      ]
+    },
+    "TablePlayer": {
+      "title": "TablePlayer",
+      "description": "Membership document linking a player to a live casino table.",
+      "type": "object",
+      "properties": {
+        "tableId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "tableId",
+        "playerId",
+        "playerName",
+        "department",
+        "joinedAt"
+      ]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Immutable audit trail of all administrative actions.",
+      "type": "object",
+      "properties": {
+        "adminId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "adminEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "targetPlayerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "adminId",
+        "adminEmail",
+        "action",
+        "targetPlayerId",
+        "details",
+        "createdAt"
+      ]
+    },
+    "GameSession": {
+      "title": "GameSession",
+      "description": "Persistent multi-step game session record (e.g. Blackjack round state).",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gameType": {
+          "type": "string",
+          "enum": ["BLACKJACK", "ROULETTE", "DICE", "COIN_FLIP"]
+        },
+        "betAmount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "COMPLETED", "CANCELLED"]
+        },
+        "state": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "sessionId",
+        "playerId",
+        "gameType",
+        "betAmount",
+        "status",
+        "state",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Admin role assignment document keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user account profiles with PII (email) and chip wallet balances."
+    },
+    "/leaderboard/{uid}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII leaderboard entries mirrored atomically with user wallets."
+    },
+    "/games/{gameId}": {
+      "schema": { "$ref": "#/entities/Game" },
+      "description": "Immutable records of completed casino games."
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Immutable virtual chip wallet transactions."
+    },
+    "/tables/{tableId}": {
+      "schema": { "$ref": "#/entities/CasinoTable" },
+      "description": "Live casino lobby tables and occupancy."
+    },
+    "/tablePlayers/{membershipId}": {
+      "schema": { "$ref": "#/entities/TablePlayer" },
+      "description": "Active player memberships on casino tables."
+    },
+    "/adminLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminLog" },
+      "description": "Immutable admin audit log entries."
+    },
+    "/gameSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/GameSession" },
+      "description": "Active and completed multi-step game sessions."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Admin privilege lookup collection."
+    }
+  }
+}

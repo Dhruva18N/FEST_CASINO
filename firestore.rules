@@ -1,0 +1,487 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Bootstrapped connection verification endpoint
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // =========================================================
+    // Global Hardened Primitives
+    // =========================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email_verified == true && request.auth.token.email == 'dhruvanaik180607@gmail.com') ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isActivePlayer(uid) {
+      return exists(/databases/$(database)/documents/users/$(uid)) &&
+        get(/databases/$(database)/documents/users/$(uid)).data.status == 'active';
+    }
+
+    // =========================================================
+    // Validation Blueprints
+    // =========================================================
+    function isValidUser(data) {
+      return data.keys().hasAll([
+        'uid', 'name', 'email', 'department', 'chips',
+        'totalWon', 'totalLost', 'gamesPlayed', 'wins', 'losses',
+        'role', 'status', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'uid', 'name', 'email', 'department', 'chips',
+        'totalWon', 'totalLost', 'gamesPlayed', 'wins', 'losses',
+        'role', 'status', 'createdAt'
+      ]) &&
+      isValidId(data.uid) &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+      data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+      data.department is string && data.department.size() <= 80 &&
+      data.chips is number && data.chips >= 0 && data.chips <= 100000000 &&
+      data.totalWon is number && data.totalWon >= 0 &&
+      data.totalLost is number && data.totalLost >= 0 &&
+      data.gamesPlayed is int && data.gamesPlayed >= 0 &&
+      data.wins is int && data.wins >= 0 &&
+      data.losses is int && data.losses >= 0 &&
+      data.role in ['player', 'admin'] &&
+      data.status in ['active', 'banned'] &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidLeaderboard(data) {
+      return data.keys().hasAll([
+        'uid', 'name', 'department', 'chips',
+        'totalWon', 'totalLost', 'gamesPlayed', 'wins', 'losses',
+        'status', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'uid', 'name', 'department', 'chips',
+        'totalWon', 'totalLost', 'gamesPlayed', 'wins', 'losses',
+        'status', 'updatedAt'
+      ]) &&
+      isValidId(data.uid) &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+      data.department is string && data.department.size() <= 80 &&
+      data.chips is number && data.chips >= 0 && data.chips <= 100000000 &&
+      data.totalWon is number && data.totalWon >= 0 &&
+      data.totalLost is number && data.totalLost >= 0 &&
+      data.gamesPlayed is int && data.gamesPlayed >= 0 &&
+      data.wins is int && data.wins >= 0 &&
+      data.losses is int && data.losses >= 0 &&
+      data.status in ['active', 'banned'] &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidGame(data) {
+      return data.keys().hasAll([
+        'gameId', 'playerId', 'gameType', 'betAmount',
+        'outcome', 'payout', 'profit', 'summary', 'serverSignature', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'gameId', 'playerId', 'gameType', 'betAmount',
+        'outcome', 'payout', 'profit', 'summary', 'serverSignature', 'createdAt'
+      ]) &&
+      isValidId(data.gameId) &&
+      isValidId(data.playerId) &&
+      data.gameType in ['BLACKJACK', 'ROULETTE', 'DICE', 'COIN_FLIP'] &&
+      data.betAmount is number && data.betAmount >= 10 && data.betAmount <= 500 &&
+      data.outcome in ['WIN', 'LOSS', 'PUSH', 'BLACKJACK'] &&
+      data.payout is number && data.payout >= 0 && data.payout <= 18000 &&
+      data.profit is number && data.profit >= -500 && data.profit <= 17500 &&
+      data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 240 &&
+      data.serverSignature is string && data.serverSignature.size() >= 1 && data.serverSignature.size() <= 128 &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidTransaction(data) {
+      return data.keys().hasAll([
+        'transactionId', 'playerId', 'type', 'amount',
+        'previousBalance', 'newBalance', 'gameId', 'note', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'transactionId', 'playerId', 'type', 'amount',
+        'previousBalance', 'newBalance', 'gameId', 'note', 'createdAt'
+      ]) &&
+      isValidId(data.transactionId) &&
+      isValidId(data.playerId) &&
+      data.type in ['STARTING_BONUS', 'BET', 'WIN', 'REFUND', 'ADMIN_ADJUSTMENT'] &&
+      data.amount is number && data.amount >= -1000000 && data.amount <= 1000000 &&
+      data.previousBalance is number && data.previousBalance >= 0 &&
+      data.newBalance is number && data.newBalance >= 0 &&
+      data.gameId is string && data.gameId.size() >= 1 && data.gameId.size() <= 128 &&
+      data.note is string && data.note.size() <= 200 &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidTable(data) {
+      return data.keys().hasAll([
+        'tableId', 'name', 'gameType', 'maxPlayers',
+        'currentPlayers', 'minBet', 'maxBet', 'status', 'enabled'
+      ]) &&
+      data.keys().hasOnly([
+        'tableId', 'name', 'gameType', 'maxPlayers',
+        'currentPlayers', 'minBet', 'maxBet', 'status', 'enabled'
+      ]) &&
+      isValidId(data.tableId) &&
+      data.tableId.size() <= 64 &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+      data.gameType in ['BLACKJACK', 'ROULETTE', 'DICE', 'COIN_FLIP'] &&
+      data.maxPlayers is int && data.maxPlayers >= 1 && data.maxPlayers <= 50 &&
+      data.currentPlayers is int && data.currentPlayers >= 0 && data.currentPlayers <= data.maxPlayers &&
+      data.minBet is number && data.minBet >= 10 &&
+      data.maxBet is number && data.maxBet >= data.minBet && data.maxBet <= 500 &&
+      data.status in ['AVAILABLE', 'ACTIVE', 'FULL', 'DISABLED'] &&
+      data.enabled is bool;
+    }
+
+    function isValidTablePlayer(data) {
+      return data.keys().hasAll(['tableId', 'playerId', 'playerName', 'department', 'joinedAt']) &&
+      data.keys().hasOnly(['tableId', 'playerId', 'playerName', 'department', 'joinedAt']) &&
+      isValidId(data.tableId) && data.tableId.size() <= 64 &&
+      isValidId(data.playerId) &&
+      data.playerName is string && data.playerName.size() >= 1 && data.playerName.size() <= 80 &&
+      data.department is string && data.department.size() <= 80 &&
+      data.joinedAt is timestamp;
+    }
+
+    function isValidAdminLog(data) {
+      return data.keys().hasAll(['adminId', 'adminEmail', 'action', 'targetPlayerId', 'details', 'createdAt']) &&
+      data.keys().hasOnly(['adminId', 'adminEmail', 'action', 'targetPlayerId', 'details', 'createdAt']) &&
+      isValidId(data.adminId) &&
+      data.adminEmail is string && data.adminEmail.size() <= 160 &&
+      data.action is string && data.action.size() >= 1 && data.action.size() <= 64 &&
+      data.targetPlayerId is string && data.targetPlayerId.size() <= 128 &&
+      data.details is string && data.details.size() >= 1 && data.details.size() <= 300 &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidGameSession(data) {
+      return data.keys().hasAll(['sessionId', 'playerId', 'gameType', 'betAmount', 'status', 'state', 'createdAt', 'updatedAt']) &&
+      data.keys().hasOnly(['sessionId', 'playerId', 'gameType', 'betAmount', 'status', 'state', 'createdAt', 'updatedAt']) &&
+      isValidId(data.sessionId) &&
+      isValidId(data.playerId) &&
+      data.gameType in ['BLACKJACK', 'ROULETTE', 'DICE', 'COIN_FLIP'] &&
+      data.betAmount is number && data.betAmount >= 10 && data.betAmount <= 500 &&
+      data.status in ['ACTIVE', 'COMPLETED', 'CANCELLED'] &&
+      data.state is map &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRole(data) {
+      return data.keys().hasAll(['uid', 'email', 'grantedAt']) &&
+      data.keys().hasOnly(['uid', 'email', 'grantedAt']) &&
+      isValidId(data.uid) &&
+      data.email is string && data.email.size() <= 160 &&
+      data.grantedAt is timestamp;
+    }
+
+    // =========================================================
+    // Collection Rules
+    // =========================================================
+
+    // Private User Accounts (PII isolated)
+    match /users/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(uid) &&
+        isOwner(uid) &&
+        isValidUser(incoming()) &&
+        incoming().uid == uid &&
+        incoming().chips == 1000 &&
+        incoming().totalWon == 0 &&
+        incoming().totalLost == 0 &&
+        incoming().gamesPlayed == 0 &&
+        incoming().wins == 0 &&
+        incoming().losses == 0 &&
+        incoming().role == 'player' &&
+        incoming().status == 'active' &&
+        incoming().createdAt == request.time &&
+        existsAfter(/databases/$(database)/documents/leaderboard/$(uid)) &&
+        existsAfter(/databases/$(database)/documents/transactions/$('starting_' + uid));
+
+      allow update: if isValidId(uid) && isSignedIn() && isValidUser(incoming()) && (
+        isAdmin() ||
+        (
+          isOwner(uid) &&
+          incoming().uid == existing().uid &&
+          incoming().email == existing().email &&
+          incoming().role == existing().role &&
+          incoming().status == existing().status &&
+          incoming().createdAt == existing().createdAt &&
+          (
+            // Action 1: Profile Edit (name & department only)
+            (
+              incoming().diff(existing()).affectedKeys().hasOnly(['name', 'department']) &&
+              existsAfter(/databases/$(database)/documents/leaderboard/$(uid))
+            ) ||
+            // Action 2: Game Round Settlement
+            (
+              existing().status == 'active' &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['chips', 'totalWon', 'totalLost', 'gamesPlayed', 'wins', 'losses']) &&
+              incoming().gamesPlayed == existing().gamesPlayed + 1 &&
+              (incoming().wins == existing().wins || incoming().wins == existing().wins + 1) &&
+              (incoming().losses == existing().losses || incoming().losses == existing().losses + 1) &&
+              (incoming().chips - existing().chips) <= 17500 &&
+              (existing().chips - incoming().chips) <= 500 &&
+              incoming().totalWon >= existing().totalWon &&
+              incoming().totalLost >= existing().totalLost &&
+              existsAfter(/databases/$(database)/documents/leaderboard/$(uid))
+            )
+          )
+        )
+      );
+
+      allow delete: if false;
+    }
+
+    // Public Non-PII Leaderboard & Stats Projection
+    match /leaderboard/{uid} {
+      allow get: if isValidId(uid);
+      allow list: if true;
+
+      allow create: if isValidId(uid) &&
+        isOwner(uid) &&
+        isValidLeaderboard(incoming()) &&
+        incoming().uid == uid &&
+        incoming().chips == 1000 &&
+        incoming().totalWon == 0 &&
+        incoming().totalLost == 0 &&
+        incoming().gamesPlayed == 0 &&
+        incoming().wins == 0 &&
+        incoming().losses == 0 &&
+        incoming().status == 'active' &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/users/$(uid));
+
+      allow update: if isValidId(uid) && isSignedIn() && isValidLeaderboard(incoming()) && (
+        isAdmin() ||
+        (
+          isOwner(uid) &&
+          incoming().uid == existing().uid &&
+          incoming().status == existing().status &&
+          incoming().updatedAt == request.time &&
+          (
+            (
+              incoming().diff(existing()).affectedKeys().hasOnly(['name', 'department', 'updatedAt']) &&
+              getAfter(/databases/$(database)/documents/users/$(uid)).data.name == incoming().name &&
+              getAfter(/databases/$(database)/documents/users/$(uid)).data.department == incoming().department
+            ) ||
+            (
+              incoming().diff(existing()).affectedKeys().hasOnly(['chips', 'totalWon', 'totalLost', 'gamesPlayed', 'wins', 'losses', 'updatedAt']) &&
+              getAfter(/databases/$(database)/documents/users/$(uid)).data.chips == incoming().chips &&
+              getAfter(/databases/$(database)/documents/users/$(uid)).data.gamesPlayed == incoming().gamesPlayed
+            )
+          )
+        )
+      );
+
+      allow delete: if false;
+    }
+
+    // Completed Games History
+    match /games/{gameId} {
+      allow get: if isValidId(gameId) && isSignedIn() && (resource == null || existing().playerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.playerId == request.auth.uid || isAdmin());
+
+      allow create: if isValidId(gameId) &&
+        isSignedIn() &&
+        isValidGame(incoming()) &&
+        incoming().gameId == gameId &&
+        incoming().playerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        isActivePlayer(request.auth.uid);
+
+      allow update, delete: if false;
+    }
+
+    // Virtual Chip Transactions Ledger
+    match /transactions/{transactionId} {
+      allow get: if isValidId(transactionId) && isSignedIn() && (resource == null || existing().playerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.playerId == request.auth.uid || isAdmin());
+
+      allow create: if isValidId(transactionId) &&
+        isSignedIn() &&
+        isValidTransaction(incoming()) &&
+        incoming().transactionId == transactionId &&
+        incoming().createdAt == request.time &&
+        (
+          (isAdmin() && incoming().type == 'ADMIN_ADJUSTMENT') ||
+          (
+            incoming().playerId == request.auth.uid &&
+            incoming().type == 'STARTING_BONUS' &&
+            transactionId == ('starting_' + request.auth.uid) &&
+            incoming().amount == 1000 &&
+            incoming().previousBalance == 0 &&
+            incoming().newBalance == 1000
+          ) ||
+          (
+            incoming().playerId == request.auth.uid &&
+            incoming().type in ['BET', 'WIN', 'REFUND'] &&
+            isActivePlayer(request.auth.uid)
+          )
+        );
+
+      allow update, delete: if false;
+    }
+
+    // Live Casino Lobby Tables
+    match /tables/{tableId} {
+      allow get: if isValidId(tableId);
+      allow list: if true;
+
+      allow create: if isValidId(tableId) && isValidTable(incoming()) && incoming().tableId == tableId && (
+        isAdmin() ||
+        (
+          isSignedIn() &&
+          tableId in ['blackjack-01', 'blackjack-02', 'roulette-01', 'dice-01', 'coin-flip-01'] &&
+          incoming().currentPlayers == 0 &&
+          incoming().status == 'AVAILABLE' &&
+          incoming().enabled == true
+        )
+      );
+
+      allow update: if isValidId(tableId) && isSignedIn() && isValidTable(incoming()) && (
+        isAdmin() ||
+        (
+          isActivePlayer(request.auth.uid) &&
+          incoming().tableId == existing().tableId &&
+          incoming().name == existing().name &&
+          incoming().gameType == existing().gameType &&
+          incoming().maxPlayers == existing().maxPlayers &&
+          incoming().minBet == existing().minBet &&
+          incoming().maxBet == existing().maxBet &&
+          incoming().enabled == existing().enabled &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['currentPlayers', 'status']) &&
+          (
+            (incoming().currentPlayers == existing().maxPlayers && incoming().status == 'FULL') ||
+            (incoming().currentPlayers > 0 && incoming().currentPlayers < existing().maxPlayers && incoming().status == 'ACTIVE') ||
+            (incoming().currentPlayers == 0 && incoming().status == 'AVAILABLE')
+          ) &&
+          (
+            // Action: Join Table
+            (
+              existing().enabled == true &&
+              incoming().currentPlayers == existing().currentPlayers + 1 &&
+              incoming().currentPlayers <= existing().maxPlayers &&
+              existsAfter(/databases/$(database)/documents/tablePlayers/$(tableId + '_' + request.auth.uid))
+            ) ||
+            // Action: Leave Table
+            (
+              incoming().currentPlayers == existing().currentPlayers - 1 &&
+              incoming().currentPlayers >= 0 &&
+              !existsAfter(/databases/$(database)/documents/tablePlayers/$(tableId + '_' + request.auth.uid))
+            )
+          )
+        )
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    // Table Participants Membership
+    match /tablePlayers/{membershipId} {
+      allow get: if isValidId(membershipId) && isSignedIn();
+      allow list: if isSignedIn();
+
+      allow create: if isValidId(membershipId) &&
+        isSignedIn() &&
+        isValidTablePlayer(incoming()) &&
+        membershipId == (incoming().tableId + '_' + request.auth.uid) &&
+        incoming().playerId == request.auth.uid &&
+        incoming().joinedAt == request.time &&
+        isActivePlayer(request.auth.uid) &&
+        exists(/databases/$(database)/documents/tables/$(incoming().tableId)) &&
+        get(/databases/$(database)/documents/tables/$(incoming().tableId)).data.enabled == true &&
+        get(/databases/$(database)/documents/tables/$(incoming().tableId)).data.currentPlayers < get(/databases/$(database)/documents/tables/$(incoming().tableId)).data.maxPlayers;
+
+      allow update: if false;
+
+      allow delete: if isValidId(membershipId) && isSignedIn() && (
+        existing().playerId == request.auth.uid || isAdmin()
+      );
+    }
+
+    // Multi-step Game Sessions (Blackjack)
+    match /gameSessions/{sessionId} {
+      allow get: if isValidId(sessionId) && isSignedIn() && (resource == null || existing().playerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.playerId == request.auth.uid || isAdmin());
+
+      allow create: if isValidId(sessionId) &&
+        isSignedIn() &&
+        isValidGameSession(incoming()) &&
+        incoming().sessionId == sessionId &&
+        incoming().playerId == request.auth.uid &&
+        incoming().status == 'ACTIVE' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isActivePlayer(request.auth.uid);
+
+      allow update: if isValidId(sessionId) && isSignedIn() && isValidGameSession(incoming()) && (
+        isAdmin() ||
+        (
+          existing().playerId == request.auth.uid &&
+          existing().status == 'ACTIVE' &&
+          incoming().sessionId == existing().sessionId &&
+          incoming().playerId == existing().playerId &&
+          incoming().gameType == existing().gameType &&
+          incoming().betAmount == existing().betAmount &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'state', 'updatedAt'])
+        )
+      );
+
+      allow delete: if false;
+    }
+
+    // Admin Audit Logs
+    match /adminLogs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(logId) &&
+        isAdmin() &&
+        isValidAdminLog(incoming()) &&
+        incoming().adminId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // Admin Role Grants
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(uid) && isAdmin() && isValidAdminRole(incoming()) && incoming().uid == uid;
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+  }
+}

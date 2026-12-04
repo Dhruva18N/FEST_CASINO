@@ -1,0 +1,8 @@
+{
+  "name": "FEST CASINO NIGHT",
+  "description": "Play, compete, and conquer in the ultimate college festival virtual-chip casino platform featuring Blackjack, Roulette, Dice Roll, Coin Flip, live tables, and real-time leaderboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
