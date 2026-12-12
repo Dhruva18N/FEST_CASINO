@@ -1,3 +1,9 @@
+import casinoHeroImg from '../assets/images/casino_hero_1796367770263.jpg';
+import blackjackTableImg from '../assets/images/blackjack_table_1796367771532.jpg';
+import rouletteWheelImg from '../assets/images/roulette_wheel_1796367771457.jpg';
+import diceTableImg from '../assets/images/dice_table_1796367772149.jpg';
+import coinFlipImg from '../assets/images/coin_flip_1796367772123.jpg';
+
 export type GameType = 'BLACKJACK' | 'ROULETTE' | 'DICE' | 'COIN_FLIP';
 export type GameOutcome = 'WIN' | 'LOSS' | 'PUSH' | 'BLACKJACK';
 export type TransactionType = 'STARTING_BONUS' | 'BET' | 'WIN' | 'REFUND' | 'ADMIN_ADJUSTMENT';
@@ -101,11 +107,11 @@ export const STARTING_CHIPS = 1000;
 export const PRIMARY_ADMIN_EMAIL = 'dhruvanaik180607@gmail.com';
 
 export const GAME_IMAGES: Record<'HERO' | GameType, string> = {
-  HERO: '/src/assets/images/casino_hero_1796367770263.jpg',
-  BLACKJACK: '/src/assets/images/blackjack_table_1796367771532.jpg',
-  ROULETTE: '/src/assets/images/roulette_wheel_1796367771457.jpg',
-  DICE: '/src/assets/images/dice_table_1796367772149.jpg',
-  COIN_FLIP: '/src/assets/images/coin_flip_1796367772123.jpg',
+  HERO: casinoHeroImg,
+  BLACKJACK: blackjackTableImg,
+  ROULETTE: rouletteWheelImg,
+  DICE: diceTableImg,
+  COIN_FLIP: coinFlipImg,
 };
 
 export const INITIAL_TABLES: CasinoTable[] = [

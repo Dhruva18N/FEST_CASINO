@@ -4,7 +4,7 @@
  */
 
 import { useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { EraProvider } from './context/EraContext';
@@ -45,7 +45,7 @@ export default function App() {
           <EraProvider>
             <MascotProvider>
               <TakeoverProvider paused={!admitted}>
-                <BrowserRouter>
+                <HashRouter>
                   {!admitted && <BouncerGate onAdmit={() => setAdmitted(true)} />}
                   <div
                     aria-hidden={!admitted}
@@ -130,7 +130,7 @@ export default function App() {
                 <TakeoverOverlay />
                 <MascotWidget />
               </div>
-              </BrowserRouter>
+              </HashRouter>
               </TakeoverProvider>
             </MascotProvider>
           </EraProvider>
