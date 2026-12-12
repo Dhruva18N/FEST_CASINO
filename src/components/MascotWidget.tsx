@@ -38,20 +38,20 @@ function Mascot3DFace({
       : era === '1999'
       ? 'from-yellow-300 via-amber-400 to-yellow-600'
       : mood === 'SCARED'
-      ? 'from-cyan-400 via-rose-500 to-amber-500 shadow-rose-500/40'
+      ? 'from-cyan-400 via-red-500 to-yellow-400 shadow-red-500/40'
       : mood === 'SMUG'
-      ? 'from-amber-300 via-purple-400 to-[#F5C451] shadow-purple-500/40'
+      ? 'from-yellow-300 via-[#F5C451] to-emerald-400 shadow-yellow-500/40'
       : mood === 'ANNOYED'
-      ? 'from-rose-500 via-[#F5C451] to-rose-700 shadow-rose-500/30'
+      ? 'from-red-500 via-[#F5C451] to-red-700 shadow-red-500/30'
       : mood === 'SAD'
-      ? 'from-sky-500 via-indigo-500 to-slate-700 shadow-sky-900/30'
+      ? 'from-red-500 via-amber-500 to-neutral-700 shadow-red-900/30'
       : mood === 'NEUTRAL'
-      ? 'from-slate-300 via-amber-200 to-slate-500 shadow-slate-500/25'
+      ? 'from-neutral-300 via-yellow-200 to-neutral-500 shadow-neutral-500/25'
       : mood === 'BORED'
-      ? 'from-slate-400 via-slate-500 to-purple-900 shadow-purple-900/20'
+      ? 'from-neutral-400 via-neutral-500 to-neutral-800 shadow-black/40'
       : mood === 'MISSED YOU'
-      ? 'from-purple-400 via-[#F5C451] to-purple-600 shadow-purple-500/40'
-      : 'from-[#F5C451] via-amber-300 to-amber-600 shadow-[#F5C451]/30';
+      ? 'from-emerald-400 via-[#F5C451] to-yellow-400 shadow-emerald-500/40'
+      : 'from-[#F5C451] via-yellow-300 to-amber-500 shadow-[#F5C451]/35';
 
   const innerFaceBg =
     era === '2077'
@@ -59,20 +59,20 @@ function Mascot3DFace({
       : era === '1999'
       ? 'from-[#000080] to-[#000040]'
       : mood === 'SCARED'
-      ? 'from-[#2A1019] to-[#0E0712]'
+      ? 'from-[#22090D] to-[#050505]'
       : mood === 'SMUG'
-      ? 'from-[#28163E] to-[#120A1E]'
+      ? 'from-[#1D180A] to-[#050505]'
       : mood === 'ANNOYED'
-      ? 'from-[#2A111C] to-[#12080E]'
+      ? 'from-[#260B0E] to-[#050505]'
       : mood === 'SAD'
-      ? 'from-[#111B33] to-[#080D1A]'
+      ? 'from-[#1A1010] to-[#050505]'
       : mood === 'NEUTRAL'
-      ? 'from-[#1F1D2B] to-[#0F0E17]'
+      ? 'from-[#161618] to-[#050505]'
       : mood === 'BORED'
-      ? 'from-[#1B1726] to-[#0D0B14]'
+      ? 'from-[#141416] to-[#050505]'
       : mood === 'MISSED YOU'
-      ? 'from-[#24133D] to-[#110820]'
-      : 'from-[#1D152E] to-[#0B0812]';
+      ? 'from-[#0C2115] to-[#050505]'
+      : 'from-[#17140B] to-[#050505]';
 
   const isPixel1999 = era === '1999';
   const isGlossy2010 = era === '2010';
@@ -85,10 +85,10 @@ function Mascot3DFace({
           className="absolute -top-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none"
           aria-hidden="true"
         >
-          <div className="w-7 h-4 bg-gradient-to-b from-[#1E1B2E] to-[#080810] border border-[#F5C451] rounded-t-sm flex items-end justify-center">
+          <div className="w-7 h-4 bg-gradient-to-b from-[#1A1A1D] to-black border border-[#F5C451] rounded-t-sm flex items-end justify-center">
             <div className="w-full h-1 bg-[#F5C451]" />
           </div>
-          <div className="w-11 h-1.5 bg-[#080810] border border-[#F5C451] rounded-full" />
+          <div className="w-11 h-1.5 bg-black border border-[#F5C451] rounded-full" />
         </div>
       )}
 
@@ -116,7 +116,7 @@ function Mascot3DFace({
             className={`w-full h-full flex items-center justify-center ${
               isPixel1999
                 ? 'rounded-none border-2 border-black'
-                : 'rounded-full border-2 border-dashed border-[#080810]/60'
+                : 'rounded-full border-2 border-dashed border-black/70'
             }`}
           >
             <div
@@ -293,21 +293,21 @@ export function MascotWidget() {
 
   const moodTextStyle =
     mood === 'SCARED'
-      ? 'text-rose-400'
+      ? 'text-cyan-300'
       : mood === 'SMUG'
-      ? 'text-amber-300'
+      ? 'text-yellow-300'
       : era === '2077'
       ? 'text-cyan-300'
       : mood === 'ANNOYED'
-      ? 'text-rose-400'
+      ? 'text-red-400'
       : mood === 'SAD'
-      ? 'text-sky-300'
+      ? 'text-red-400'
       : mood === 'NEUTRAL'
-      ? 'text-slate-200'
+      ? 'text-slate-300'
       : mood === 'BORED'
       ? 'text-slate-400'
       : mood === 'MISSED YOU'
-      ? 'text-purple-300'
+      ? 'text-emerald-400'
       : 'text-[#F5C451]';
 
   return (
@@ -323,9 +323,9 @@ export function MascotWidget() {
           setTilt({ rx: -y * 22, ry: x * 22 });
         }}
         onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-        className={`relative pointer-events-auto flex flex-col items-center gap-1 rounded-2xl bg-[#151020]/95 border px-3 py-2.5 shadow-2xl backdrop-blur-md select-none overflow-hidden ${
+        className={`relative pointer-events-auto flex flex-col items-center gap-1 rounded-2xl bg-[#0B0B0D]/95 border px-3 py-2.5 shadow-2xl backdrop-blur-md select-none overflow-hidden ${
           isTrapped
-            ? 'border-cyan-400 shadow-[0_0_24px_rgba(34,211,238,0.4)]'
+            ? 'border-cyan-400 shadow-[0_0_24px_rgba(34,211,238,0.45)]'
             : ceoOutfitEnabled
             ? 'border-[#F5C451]/60'
             : 'border-white/15'
@@ -341,16 +341,16 @@ export function MascotWidget() {
             className="absolute inset-0 z-30 pointer-events-none flex justify-evenly px-1.5"
             aria-label="Locked cage bars"
           >
-            <span className="w-1 h-full bg-gradient-to-b from-cyan-300 via-slate-300 to-cyan-500 opacity-85" />
-            <span className="w-1 h-full bg-gradient-to-b from-cyan-300 via-slate-300 to-cyan-500 opacity-85" />
-            <span className="w-1 h-full bg-gradient-to-b from-cyan-300 via-slate-300 to-cyan-500 opacity-85" />
-            <span className="w-1 h-full bg-gradient-to-b from-cyan-300 via-slate-300 to-cyan-500 opacity-85" />
+            <span className="w-1 h-full bg-gradient-to-b from-cyan-300 via-slate-400 to-cyan-600 opacity-85" />
+            <span className="w-1 h-full bg-gradient-to-b from-cyan-300 via-slate-400 to-cyan-600 opacity-85" />
+            <span className="w-1 h-full bg-gradient-to-b from-cyan-300 via-slate-400 to-cyan-600 opacity-85" />
+            <span className="w-1 h-full bg-gradient-to-b from-cyan-300 via-slate-400 to-cyan-600 opacity-85" />
             <button
               type="button"
               onClick={rescue}
               title="Unlock cage padlock"
               aria-label="Unlock cage to rescue Chipsworth"
-              className="pointer-events-auto absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-950/90 border border-cyan-300 text-xs flex items-center justify-center shadow-[0_0_10px_#22d3ee] hover:scale-110 transition-transform cursor-pointer"
+              className="pointer-events-auto absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-900/95 border border-cyan-300 text-xs flex items-center justify-center shadow-[0_0_10px_#22d3ee] hover:scale-110 transition-transform cursor-pointer"
             >
               🔒
             </button>
@@ -378,7 +378,7 @@ export function MascotWidget() {
           )}
           <Link
             to="/showdown"
-            className="mt-0.5 block text-[10px] text-cyan-300 hover:text-cyan-200 underline"
+            className="mt-0.5 block text-[10px] font-semibold text-emerald-400 hover:text-emerald-300 underline"
           >
             Hire or Fire
           </Link>
@@ -387,7 +387,7 @@ export function MascotWidget() {
 
       <div
         aria-live="polite"
-        className={`relative max-w-[240px] sm:max-w-[290px] rounded-2xl rounded-bl-sm bg-[#151020]/95 border border-[#F5C451]/35 px-3.5 py-2.5 text-xs text-slate-100 shadow-2xl backdrop-blur-md transition-all duration-300 ${
+        className={`relative max-w-[240px] sm:max-w-[290px] rounded-2xl rounded-bl-sm bg-[#0B0B0D]/95 border border-[#F5C451]/40 px-3.5 py-2.5 text-xs text-slate-100 shadow-2xl backdrop-blur-md transition-all duration-300 ${
           bubbleVisible
             ? 'opacity-100 translate-y-0 scale-100'
             : 'opacity-0 translate-y-2 scale-95'

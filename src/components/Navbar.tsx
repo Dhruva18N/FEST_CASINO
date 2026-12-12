@@ -29,11 +29,11 @@ export function Navbar() {
     { to: '/leaderboard', label: 'Leaderboard' },
     { to: '/showdown', label: 'Showdown' },
     { to: '/feedback', label: 'Feedback' },
+    { to: '/profile', label: 'Profile' },
     ...(user
       ? [
           { to: '/dashboard', label: 'Dashboard' },
           { to: '/wallet', label: 'Wallet' },
-          { to: '/profile', label: 'Profile' },
         ]
       : []),
     ...(isAdmin ? [{ to: '/admin', label: 'Admin' }] : []),
@@ -47,7 +47,7 @@ export function Navbar() {
     }`;
 
   return (
-    <header className="sticky top-0 z-40 bg-[#080810]/90 backdrop-blur-md border-b border-white/10">
+    <header className="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
         {/* Zone 1: Single-line Brand Wordmark */}
         <Link
@@ -58,7 +58,7 @@ export function Navbar() {
         </Link>
 
         {/* Zone 2: Clean single-line text nav links */}
-        <nav className="hidden lg:flex items-center gap-6">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-5">
           {navItems.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.to === '/'} className={linkClass}>
               {item.label}
@@ -71,7 +71,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleSound}
-            className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
+            className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
             aria-label={muted ? 'Unmute casino sounds' : 'Mute casino sounds'}
             title={muted ? 'Unmute audio' : 'Mute audio'}
           >
@@ -82,7 +82,7 @@ export function Navbar() {
             <div className="flex items-center gap-3">
               <Link
                 to="/wallet"
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#151020] border border-[#F5C451]/30 hover:border-[#F5C451]/60 transition-colors whitespace-nowrap shrink-0"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0B0B0D] border border-[#F5C451]/35 hover:border-[#F5C451] transition-colors whitespace-nowrap shrink-0"
               >
                 <Coins className="w-4 h-4 text-[#F5C451]" />
                 <span className="font-mono text-sm font-semibold text-[#F5C451] tabular-nums">
@@ -93,7 +93,7 @@ export function Navbar() {
                 to="/profile"
                 className="flex items-center gap-2 text-sm text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0"
               >
-                <span className="w-7 h-7 rounded-full bg-purple-600/30 border border-purple-400/40 flex items-center justify-center text-xs font-semibold text-purple-200">
+                <span className="w-7 h-7 rounded-full bg-[#F5C451]/15 border border-[#F5C451]/35 flex items-center justify-center text-xs font-semibold text-[#F5C451]">
                   {profile.name.charAt(0).toUpperCase()}
                 </span>
                 <span className="max-w-[120px] truncate">{profile.name}</span>
@@ -102,7 +102,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/15 text-xs font-medium text-slate-300 hover:text-white hover:border-white/30 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/15 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors whitespace-nowrap shrink-0"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 Logout
@@ -112,13 +112,13 @@ export function Navbar() {
             <div className="flex items-center gap-2.5">
               <Link
                 to="/login"
-                className="px-4 py-2 text-sm font-medium text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0"
+                className="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
               >
                 Login
               </Link>
               <Link
                 to="/register"
-                className="px-4 py-2 rounded-lg bg-[#F5C451] text-[#080810] text-sm font-semibold hover:bg-[#f7cf6d] transition-colors whitespace-nowrap shrink-0"
+                className="px-4 py-2 rounded-lg bg-[#F5C451] text-black text-sm font-semibold hover:bg-amber-300 transition-colors whitespace-nowrap shrink-0"
               >
                 Register
               </Link>
@@ -131,7 +131,7 @@ export function Navbar() {
           {user && profile && (
             <Link
               to="/wallet"
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#151020] border border-[#F5C451]/30"
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0B0B0D] border border-[#F5C451]/35"
             >
               <Coins className="w-3.5 h-3.5 text-[#F5C451]" />
               <span className="font-mono text-xs font-semibold text-[#F5C451] tabular-nums">
@@ -142,7 +142,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="p-2 rounded-lg text-slate-200 hover:bg-white/10 transition-colors"
+            className="p-2 rounded-lg text-slate-300 hover:bg-white/10 transition-colors"
             aria-label="Toggle navigation menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -152,7 +152,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-[#0D0A16] px-4 py-4 space-y-2">
+        <div className="lg:hidden border-t border-white/10 bg-[#08080A] px-4 py-4 space-y-2 shadow-2xl">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
@@ -161,7 +161,7 @@ export function Navbar() {
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
                 `block px-3 py-2.5 rounded-lg text-sm font-medium ${
-                  isActive ? 'bg-[#F5C451]/15 text-[#F5C451]' : 'text-slate-200 hover:bg-white/5'
+                  isActive ? 'bg-[#F5C451]/15 text-[#F5C451] border border-[#F5C451]/30' : 'text-slate-300 hover:bg-white/5'
                 }`
               }
             >
@@ -175,7 +175,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="px-4 py-2 rounded-lg border border-white/15 text-xs font-medium text-white"
+                  className="px-4 py-2 rounded-lg border border-white/15 text-xs font-medium text-slate-200 hover:bg-white/5"
                 >
                   Logout
                 </button>
@@ -185,14 +185,14 @@ export function Navbar() {
                 <Link
                   to="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="flex-1 text-center px-4 py-2.5 rounded-lg border border-white/15 text-sm font-medium text-white"
+                  className="flex-1 text-center px-4 py-2.5 rounded-lg border border-white/15 text-sm font-medium text-slate-200 hover:bg-white/5"
                 >
                   Login
                 </Link>
                 <Link
                   to="/register"
                   onClick={() => setMobileOpen(false)}
-                  className="flex-1 text-center px-4 py-2.5 rounded-lg bg-[#F5C451] text-[#080810] text-sm font-semibold"
+                  className="flex-1 text-center px-4 py-2.5 rounded-lg bg-[#F5C451] text-black text-sm font-semibold"
                 >
                   Register
                 </Link>

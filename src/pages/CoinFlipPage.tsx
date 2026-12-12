@@ -90,7 +90,7 @@ export function CoinFlipPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <Link to="/games" className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white mb-2">
+          <Link to="/games" className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-[#F5C451] mb-2">
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to Games
           </Link>
@@ -99,7 +99,7 @@ export function CoinFlipPage() {
             Call Heads or Tails · Correct prediction pays 1:1 profit
           </p>
         </div>
-        <div className="rounded-xl bg-[#151020] border border-[#F5C451]/30 px-4 py-2.5 text-right">
+        <div className="rounded-xl bg-[#0B0B0D] border border-[#F5C451]/30 px-4 py-2.5 text-right">
           <div className="text-xs text-slate-400">Wallet Balance</div>
           <div className="font-mono text-lg font-bold text-[#F5C451] tabular-nums">
             {balance.toLocaleString()} chips
@@ -108,12 +108,12 @@ export function CoinFlipPage() {
       </div>
 
       {/* Coin Arena */}
-      <div className="rounded-3xl bg-[#151020] border border-white/10 p-10 flex flex-col items-center gap-6">
+      <div className="rounded-3xl bg-[#0B0B0D] border border-white/10 p-10 flex flex-col items-center gap-6">
         <div
           className={`w-40 h-40 rounded-full border-4 border-[#F5C451] flex flex-col items-center justify-center shadow-2xl ${
             displayedSide === 'HEADS'
-              ? 'bg-gradient-to-br from-[#F5C451] via-[#D89E2B] to-[#9B6E14] text-[#080810]'
-              : 'bg-gradient-to-br from-[#23193D] via-[#151020] to-[#080810] text-[#F5C451]'
+              ? 'bg-gradient-to-br from-[#F5C451] via-[#D89E2B] to-[#9B6E14] text-black'
+              : 'bg-gradient-to-br from-slate-800 via-slate-900 to-black text-[#F5C451]'
           } ${flipping ? 'animate-coin-flip' : ''}`}
         >
           <span className="font-display text-2xl font-bold tracking-wider">
@@ -126,7 +126,7 @@ export function CoinFlipPage() {
           <div className="text-center">
             <div
               className={`font-display text-2xl font-bold ${
-                lastResult.profit > 0 ? 'text-[#F5C451]' : 'text-rose-300'
+                lastResult.profit > 0 ? 'text-[#F5C451]' : 'text-red-400'
               }`}
             >
               {lastResult.profit > 0
@@ -139,7 +139,7 @@ export function CoinFlipPage() {
       </div>
 
       {/* Controls */}
-      <div className="rounded-2xl bg-[#151020] border border-white/10 p-6 space-y-6">
+      <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6 space-y-6">
         <div>
           <div className="text-xs font-medium text-slate-300 mb-2.5">Call Side</div>
           <div className="grid grid-cols-2 gap-3 max-w-sm">
@@ -151,8 +151,8 @@ export function CoinFlipPage() {
                 onClick={() => setChoice(side)}
                 className={`py-3 rounded-xl font-display text-base font-bold border transition-all ${
                   choice === side
-                    ? 'bg-[#F5C451] text-[#080810] border-[#F5C451]'
-                    : 'bg-[#080810] text-white border-white/15 hover:border-[#F5C451]/50'
+                    ? 'bg-[#F5C451] text-black border-[#F5C451]'
+                    : 'bg-black text-slate-200 border-white/15 hover:border-[#F5C451]/60'
                 }`}
               >
                 {side}
@@ -167,7 +167,7 @@ export function CoinFlipPage() {
             type="button"
             disabled={!validBet || flipping}
             onClick={handleFlip}
-            className="px-8 py-3.5 rounded-lg bg-[#F5C451] text-[#080810] font-semibold text-sm hover:bg-[#f7cf6d] transition-colors disabled:opacity-40 whitespace-nowrap"
+            className="px-8 py-3.5 rounded-lg bg-[#F5C451] text-black font-semibold text-sm hover:bg-yellow-300 transition-colors disabled:opacity-40 whitespace-nowrap"
           >
             {flipping ? 'Flipping...' : `Flip for ${choice}`}
           </button>

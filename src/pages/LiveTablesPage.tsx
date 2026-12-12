@@ -117,7 +117,7 @@ export function LiveTablesPage() {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-56 rounded-2xl bg-white/5 animate-pulse" />
+            <div key={i} className="h-56 rounded-2xl bg-[#0B0B0D] border border-white/10 animate-pulse" />
           ))}
         </div>
       ) : (
@@ -132,17 +132,17 @@ export function LiveTablesPage() {
             return (
               <div
                 key={table.tableId}
-                className="rounded-2xl bg-[#151020] border border-white/10 p-6 flex flex-col justify-between gap-5"
+                className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6 flex flex-col justify-between gap-5"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono text-slate-400">{table.tableId}</span>
+                    <span className="font-mono text-slate-500">{table.tableId}</span>
                     <span
                       className={`font-semibold ${
                         table.status === 'DISABLED'
-                          ? 'text-rose-400'
+                          ? 'text-red-400'
                           : table.status === 'FULL'
-                          ? 'text-amber-300'
+                          ? 'text-yellow-300'
                           : table.status === 'ACTIVE'
                           ? 'text-emerald-400'
                           : 'text-[#F5C451]'
@@ -162,14 +162,14 @@ export function LiveTablesPage() {
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs text-slate-300">
                       <span className="inline-flex items-center gap-1.5">
-                        <Users className="w-3.5 h-3.5 text-purple-400" />
+                        <Users className="w-3.5 h-3.5 text-emerald-400" />
                         Occupancy
                       </span>
-                      <span className="font-mono tabular-nums">
+                      <span className="font-mono tabular-nums font-semibold text-white">
                         {table.currentPlayers} / {table.maxPlayers}
                       </span>
                     </div>
-                    <div className="h-2 rounded-full bg-[#080810] overflow-hidden border border-white/10">
+                    <div className="h-2 rounded-full bg-black overflow-hidden border border-white/10">
                       <div
                         className="h-full bg-[#F5C451] transition-all"
                         style={{
@@ -184,7 +184,7 @@ export function LiveTablesPage() {
                       <button
                         type="button"
                         onClick={() => setExpandedTableId(expanded ? null : table.tableId)}
-                        className="text-xs text-purple-300 hover:text-purple-200 underline"
+                        className="text-xs font-medium text-[#F5C451] hover:text-yellow-300 underline"
                       >
                         {expanded
                           ? 'Hide participants'
@@ -192,7 +192,7 @@ export function LiveTablesPage() {
                       </button>
 
                       {expanded && (
-                        <div className="mt-2.5 rounded-xl bg-[#080810] border border-white/10 p-3 space-y-1.5">
+                        <div className="mt-2.5 rounded-xl bg-black border border-white/10 p-3 space-y-1.5">
                           {tableMembers.length === 0 ? (
                             <div className="text-xs text-slate-500">No players seated yet.</div>
                           ) : (
@@ -201,8 +201,8 @@ export function LiveTablesPage() {
                                 key={m.playerId}
                                 className="flex items-center justify-between text-xs text-slate-200"
                               >
-                                <span className="truncate">{m.playerName}</span>
-                                <span className="text-slate-400 shrink-0">{m.department}</span>
+                                <span className="truncate font-medium">{m.playerName}</span>
+                                <span className="text-slate-500 shrink-0">{m.department}</span>
                               </div>
                             ))
                           )}
@@ -219,7 +219,7 @@ export function LiveTablesPage() {
                         type="button"
                         disabled={busyTableId === table.tableId}
                         onClick={() => handleLeave(table.tableId)}
-                        className="flex-1 py-2.5 px-3 rounded-lg border border-rose-500/40 text-xs font-semibold text-rose-300 hover:bg-rose-500/10 transition-colors disabled:opacity-40"
+                        className="flex-1 py-2.5 px-3 rounded-lg border border-red-500/40 bg-red-500/10 text-xs font-semibold text-red-400 hover:bg-red-500/20 transition-colors disabled:opacity-40"
                       >
                         {busyTableId === table.tableId ? 'Updating...' : 'Leave Table'}
                       </button>
@@ -228,7 +228,7 @@ export function LiveTablesPage() {
                         type="button"
                         disabled={isDisabled || isFull || busyTableId === table.tableId}
                         onClick={() => handleJoin(table.tableId)}
-                        className="flex-1 py-2.5 px-3 rounded-lg bg-[#F5C451] text-[#080810] text-xs font-semibold hover:bg-[#f7cf6d] transition-colors disabled:opacity-40"
+                        className="flex-1 py-2.5 px-3 rounded-lg bg-[#F5C451] text-black text-xs font-semibold hover:bg-yellow-300 transition-colors disabled:opacity-40"
                       >
                         {busyTableId === table.tableId
                           ? 'Joining...'
@@ -242,7 +242,7 @@ export function LiveTablesPage() {
                   ) : (
                     <Link
                       to="/login"
-                      className="flex-1 text-center py-2.5 px-3 rounded-lg bg-[#F5C451] text-[#080810] text-xs font-semibold hover:bg-[#f7cf6d]"
+                      className="flex-1 text-center py-2.5 px-3 rounded-lg bg-[#F5C451] text-black text-xs font-semibold hover:bg-yellow-300"
                     >
                       Sign In to Join
                     </Link>
@@ -250,7 +250,7 @@ export function LiveTablesPage() {
 
                   <Link
                     to={GAME_ROUTE[table.gameType]}
-                    className="inline-flex items-center gap-1 py-2.5 px-3 rounded-lg border border-white/15 text-xs font-medium text-white hover:border-[#F5C451]/60 transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1 py-2.5 px-3 rounded-lg border border-white/15 bg-black text-xs font-medium text-slate-200 hover:border-[#F5C451]/60 transition-colors whitespace-nowrap"
                   >
                     Play
                     <ArrowRight className="w-3.5 h-3.5" />

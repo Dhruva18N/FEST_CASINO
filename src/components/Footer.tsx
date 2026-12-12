@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#080810] mt-20">
+    <footer className="border-t border-white/10 bg-black mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
           <div className="font-display text-base font-bold tracking-wider text-[#F5C451]">
@@ -25,6 +25,9 @@ export function Footer() {
           </Link>
           <Link to="/feedback" className="hover:text-white transition-colors">
             Feedback
+          </Link>
+          <Link to="/profile" className="hover:text-white transition-colors">
+            Profile
           </Link>
           <Link to="/wallet" className="hover:text-white transition-colors">
             Wallet

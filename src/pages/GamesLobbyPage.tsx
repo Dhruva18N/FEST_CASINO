@@ -48,21 +48,21 @@ export function GamesLobbyPage() {
         {games.map((g) => (
           <div
             key={g.title}
-            className="rounded-2xl bg-[#151020] border border-white/10 overflow-hidden flex flex-col sm:flex-row"
+            className="rounded-2xl bg-[#0B0B0D] border border-white/10 overflow-hidden flex flex-col sm:flex-row"
           >
-            <div className="sm:w-56 shrink-0 aspect-[4/3] sm:aspect-auto bg-[#080810]">
+            <div className="sm:w-56 shrink-0 aspect-[4/3] sm:aspect-auto bg-black">
               <CasinoImage src={g.image} alt={g.title} className="w-full h-full object-cover" />
             </div>
             <div className="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div className="text-xs font-mono text-[#F5C451] mb-1">{g.limits}</div>
                 <h2 className="font-display text-2xl font-bold text-white mb-2">{g.title}</h2>
-                <p className="text-sm text-slate-300 leading-relaxed">{g.rules}</p>
+                <p className="text-sm text-slate-400 leading-relaxed">{g.rules}</p>
               </div>
               <div className="mt-6">
                 <Link
                   to={g.path}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F5C451] text-[#080810] text-sm font-semibold hover:bg-[#f7cf6d] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F5C451] text-black text-sm font-semibold hover:bg-amber-300 transition-colors"
                 >
                   Play {g.title}
                   <ArrowRight className="w-4 h-4" />

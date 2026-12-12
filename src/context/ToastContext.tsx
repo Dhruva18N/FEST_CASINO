@@ -42,15 +42,15 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             key={toast.id}
             className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 text-sm shadow-2xl backdrop-blur-md transition-all ${
               toast.type === 'success'
-                ? 'bg-[#151020]/95 border-[#F5C451]/40 text-white'
+                ? 'bg-[#0B0B0D]/95 border-emerald-500/40 text-emerald-100'
                 : toast.type === 'error'
-                ? 'bg-[#1D1018]/95 border-rose-500/40 text-rose-100'
-                : 'bg-[#151020]/95 border-purple-500/40 text-slate-100'
+                ? 'bg-[#0B0B0D]/95 border-red-500/40 text-red-100'
+                : 'bg-[#0B0B0D]/95 border-[#F5C451]/40 text-slate-100'
             }`}
           >
-            {toast.type === 'success' && <CheckCircle2 className="w-4 h-4 text-[#F5C451] shrink-0 mt-0.5" />}
-            {toast.type === 'error' && <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />}
-            {toast.type === 'info' && <Info className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />}
+            {toast.type === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />}
+            {toast.type === 'error' && <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />}
+            {toast.type === 'info' && <Info className="w-4 h-4 text-[#F5C451] shrink-0 mt-0.5" />}
             <span className="flex-1 leading-snug">{toast.message}</span>
             <button
               type="button"

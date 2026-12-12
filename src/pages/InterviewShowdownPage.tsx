@@ -321,20 +321,20 @@ function Candidate3DAvatar({
       : era === '1999'
       ? 'from-yellow-300 via-amber-400 to-yellow-600'
       : mood === 'PANICKING'
-      ? 'from-rose-500 via-amber-400 to-rose-600'
+      ? 'from-red-500 via-amber-400 to-red-600'
       : mood === 'NERVOUS'
-      ? 'from-amber-400 via-purple-400 to-amber-600'
-      : 'from-[#F5C451] via-amber-300 to-amber-600';
+      ? 'from-yellow-300 via-[#F5C451] to-amber-600'
+      : 'from-[#F5C451] via-yellow-300 to-amber-600';
 
   return (
     <div className="mascot-3d-scene flex flex-col items-center">
       <div className={`mascot-3d-body relative w-24 h-24 ${animClass}`}>
         {ceoUnlocked && (
           <div className="absolute -top-5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center">
-            <div className="w-9 h-5 bg-[#120D1D] border border-[#F5C451] rounded-t-sm flex items-end">
+            <div className="w-9 h-5 bg-[#121215] border border-[#F5C451] rounded-t-sm flex items-end">
               <div className="w-full h-1.5 bg-[#F5C451]" />
             </div>
-            <div className="w-14 h-1.5 bg-[#080810] border border-[#F5C451] rounded-full" />
+            <div className="w-14 h-1.5 bg-black border border-[#F5C451] rounded-full" />
           </div>
         )}
         <div
@@ -355,7 +355,7 @@ function Candidate3DAvatar({
                 ? 'rounded-none border-2 border-black bg-[#000080]'
                 : era === '2077'
                 ? 'rounded-full border-2 border-cyan-400/50 bg-[#071826]'
-                : 'rounded-full border-2 border-dashed border-[#080810]/60 bg-[#151020]'
+                : 'rounded-full border-2 border-dashed border-black/70 bg-[#0B0B0D]'
             } flex flex-col items-center justify-center relative overflow-hidden`}
           >
             {era === '2010' && (
@@ -416,9 +416,9 @@ function Candidate3DAvatar({
         <div
           className={`font-mono text-[11px] font-semibold ${
             mood === 'PANICKING'
-              ? 'text-rose-400'
+              ? 'text-red-400'
               : mood === 'NERVOUS'
-              ? 'text-amber-300'
+              ? 'text-yellow-300'
               : 'text-[#F5C451]'
           }`}
         >
@@ -481,8 +481,8 @@ function Interviewer3DAvatar({ patience, era }: { patience: number; era: TimeEra
         </div>
       </div>
       <div className="mt-2 text-center">
-        <div className="font-display text-sm font-bold text-cyan-200">Clipboard-9000</div>
-        <div className="font-mono text-[11px] font-semibold text-cyan-400">
+        <div className="font-display text-sm font-bold text-cyan-300">Clipboard-9000</div>
+        <div className="font-mono text-[11px] font-semibold text-cyan-400/80">
           PIXEL PENNY ARCADE
         </div>
       </div>
@@ -722,6 +722,8 @@ export function InterviewShowdownPage() {
     setPhase('FIGHT');
   };
 
+  const isDarkEra = era !== 'now';
+
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-6">
       {/* Header & Difficulty / Persistent Record */}
@@ -756,14 +758,14 @@ export function InterviewShowdownPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="rounded-xl bg-[#151020] border border-white/10 px-4 py-2 text-xs font-mono tabular-nums">
+          <div className="rounded-xl bg-[#0B0B0D] border border-white/10 px-4 py-2 text-xs font-mono tabular-nums">
             <span className="text-slate-400">Record: </span>
             <span className="text-[#F5C451] font-bold">{interviewRecord.wins}W</span>
-            <span className="text-slate-500"> / </span>
-            <span className="text-rose-400 font-bold">{interviewRecord.losses}L</span>
+            <span className="text-slate-600"> / </span>
+            <span className="text-red-400 font-bold">{interviewRecord.losses}L</span>
           </div>
 
-          <div className="flex items-center gap-1 bg-[#151020] p-1 rounded-lg border border-white/10">
+          <div className="flex items-center gap-1 bg-[#0B0B0D] p-1 rounded-lg border border-white/10">
             {(['EASY', 'NORMAL', 'HARD'] as Difficulty[]).map((d) => (
               <button
                 key={d}
@@ -771,8 +773,8 @@ export function InterviewShowdownPage() {
                 onClick={() => startRematch(d)}
                 className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
                   difficulty === d
-                    ? 'bg-cyan-400 text-slate-950'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-cyan-500 text-black'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
                 {DIFFICULTY_CONFIG[d].label}
@@ -785,24 +787,24 @@ export function InterviewShowdownPage() {
       {/* Top Battle Meters */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div
-          className={`rounded-2xl bg-[#151020] border p-5 transition-colors ${
+          className={`rounded-2xl border p-5 transition-colors ${
             confidenceHit
-              ? 'border-rose-500 bg-rose-950/30 animate-meter-hit'
-              : 'border-[#F5C451]/30'
+              ? 'border-red-500 bg-red-500/15 animate-meter-hit'
+              : 'bg-[#0B0B0D] border-[#F5C451]/35'
           }`}
         >
           <div className="flex items-center justify-between text-xs mb-2">
             <span className="font-semibold text-[#F5C451]">CANDIDATE CONFIDENCE</span>
             <span className="font-mono font-bold text-white tabular-nums">{confidence} / 100</span>
           </div>
-          <div className="h-3.5 rounded-full bg-[#080810] border border-white/10 overflow-hidden">
+          <div className="h-3.5 rounded-full bg-black border border-white/10 overflow-hidden">
             <div
               className={`h-full transition-all duration-300 ${
                 confidence >= 65
                   ? 'bg-[#F5C451]'
                   : confidence >= 35
-                  ? 'bg-amber-400'
-                  : 'bg-rose-500'
+                  ? 'bg-yellow-400'
+                  : 'bg-red-500'
               }`}
               style={{ width: `${confidence}%` }}
             />
@@ -810,17 +812,17 @@ export function InterviewShowdownPage() {
         </div>
 
         <div
-          className={`rounded-2xl bg-[#0F172A] border p-5 transition-colors ${
+          className={`rounded-2xl border p-5 transition-colors ${
             patienceHit
-              ? 'border-cyan-300 bg-cyan-950/40 animate-meter-hit'
-              : 'border-cyan-500/30'
+              ? 'border-cyan-400 bg-cyan-500/15 animate-meter-hit'
+              : 'bg-[#0B0B0D] border-cyan-500/35'
           }`}
         >
           <div className="flex items-center justify-between text-xs mb-2">
             <span className="font-semibold text-cyan-300">INTERVIEWER PATIENCE</span>
             <span className="font-mono font-bold text-white tabular-nums">{patience} / 100</span>
           </div>
-          <div className="h-3.5 rounded-full bg-slate-950 border border-cyan-500/20 overflow-hidden">
+          <div className="h-3.5 rounded-full bg-black border border-cyan-500/25 overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300"
               style={{ width: `${patience}%` }}
@@ -831,14 +833,14 @@ export function InterviewShowdownPage() {
 
       {/* Main Battle Arena */}
       <div
-        className={`rounded-3xl p-6 sm:p-8 space-y-8 shadow-2xl border ${
+        className={`rounded-3xl p-6 sm:p-8 space-y-8 border ${
           era === '1999'
-            ? 'bg-[#000040] border-slate-300'
+            ? 'bg-[#000040] border-white/30'
             : era === '2077'
             ? 'bg-gradient-to-b from-[#070B1D] to-[#130624] border-cyan-400/50 shadow-[0_0_24px_rgba(34,211,238,0.2)]'
             : era === '2010'
             ? 'bg-gradient-to-b from-sky-900/50 to-slate-900 border-sky-300/40'
-            : 'bg-gradient-to-b from-[#151020] to-[#0B1221] border-white/10'
+            : 'bg-[#0B0B0D] border-white/10'
         }`}
       >
         {/* Avatars + Timer Row */}
@@ -852,11 +854,11 @@ export function InterviewShowdownPage() {
             <div
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border font-mono text-lg font-bold tabular-nums ${
                 timeLeft <= 3 && phase === 'FIGHT' && !isTyping
-                  ? 'bg-rose-500/20 border-rose-500/50 text-rose-300'
-                  : 'bg-[#080810] border-white/15 text-white'
+                  ? 'bg-red-500/15 border-red-500/50 text-red-400'
+                  : 'bg-black border-white/15 text-white'
               }`}
             >
-              <Timer className="w-4 h-4 text-cyan-300" />
+              <Timer className="w-4 h-4 text-cyan-400" />
               {phase === 'FIGHT' ? `${timeLeft}s` : '—'}
             </div>
             {wittyStreak > 0 && (
@@ -872,7 +874,7 @@ export function InterviewShowdownPage() {
 
         {/* End Screen: HIRED */}
         {phase === 'HIRED' && (
-          <div className="rounded-2xl bg-[#080810]/90 border border-[#F5C451]/50 p-8 text-center space-y-4">
+          <div className="rounded-2xl bg-[#F5C451]/10 border border-[#F5C451]/40 p-8 text-center space-y-4">
             <div className="w-14 h-14 rounded-2xl bg-[#F5C451]/20 border border-[#F5C451]/40 flex items-center justify-center mx-auto">
               <Award className="w-8 h-8 text-[#F5C451]" />
             </div>
@@ -890,7 +892,7 @@ export function InterviewShowdownPage() {
               <button
                 type="button"
                 onClick={() => startRematch()}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#F5C451] text-[#080810] font-semibold text-sm hover:bg-[#f7cf6d] transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#F5C451] text-black font-semibold text-sm hover:bg-yellow-300 transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
                 Rematch
@@ -901,9 +903,9 @@ export function InterviewShowdownPage() {
 
         {/* End Screen: FIRED / REJECTED */}
         {phase === 'FIRED' && (
-          <div className="rounded-2xl bg-slate-950/90 border border-rose-500/40 p-8 text-center space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center mx-auto">
-              <ShieldAlert className="w-8 h-8 text-rose-400" />
+          <div className="rounded-2xl bg-red-500/10 border border-red-500/40 p-8 text-center space-y-4">
+            <div className="w-14 h-14 rounded-2xl bg-red-500/20 border border-red-500/40 flex items-center justify-center mx-auto">
+              <ShieldAlert className="w-8 h-8 text-red-400" />
             </div>
             <h2 className="font-display text-3xl font-bold text-white">
               We'll get back to you…
@@ -918,7 +920,7 @@ export function InterviewShowdownPage() {
               <button
                 type="button"
                 onClick={() => startRematch()}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-cyan-400 text-slate-950 font-semibold text-sm hover:bg-cyan-300 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-cyan-500 text-black font-semibold text-sm hover:bg-cyan-400 transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
                 Rematch
@@ -936,15 +938,19 @@ export function InterviewShowdownPage() {
                   ? 'bg-black border-lime-400'
                   : era === '2077'
                   ? 'bg-[#050C1B] border-fuchsia-400/50 shadow-[0_0_16px_rgba(217,70,239,0.2)]'
-                  : 'bg-[#0F172A] border-cyan-500/30'
+                  : era === '2010'
+                  ? 'bg-slate-900 border-sky-400/50'
+                  : 'bg-black border-cyan-500/40'
               }`}
             >
               <div
-                className={`text-xs font-mono mb-2 ${
+                className={`text-xs font-mono font-semibold mb-2 ${
                   era === '1999'
                     ? 'text-lime-400'
                     : era === '2077'
                     ? 'text-fuchsia-300'
+                    : era === '2010'
+                    ? 'text-cyan-300'
                     : 'text-cyan-400'
                 }`}
               >
@@ -956,7 +962,9 @@ export function InterviewShowdownPage() {
               </div>
               <p
                 className={`text-base sm:text-lg font-medium leading-relaxed min-h-[3.5rem] ${
-                  era === '1999' ? 'text-lime-300 font-mono' : 'text-white'
+                  era === '1999'
+                    ? 'text-lime-300 font-mono'
+                    : 'text-white'
                 }`}
               >
                 {typedText}
@@ -969,7 +977,7 @@ export function InterviewShowdownPage() {
                 type="button"
                 disabled={isTyping}
                 onClick={handleCounterQuestion}
-                className="w-full py-3.5 px-5 rounded-xl bg-[#F5C451] bg-gradient-to-r from-purple-600 via-[#F5C451] to-purple-600 text-[#080810] font-bold text-sm shadow-lg hover:brightness-110 transition-all flex items-center justify-center gap-2 disabled:opacity-40"
+                className="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-400 via-[#F5C451] to-red-400 text-black font-bold text-sm shadow-md hover:brightness-105 transition-all flex items-center justify-center gap-2 disabled:opacity-40"
               >
                 <Zap className="w-4 h-4" />
                 SUPER MOVE: Counter-Question (Deals {wittyStreak >= 3 ? 50 : 35} Patience!)
@@ -987,9 +995,9 @@ export function InterviewShowdownPage() {
                     type="button"
                     disabled={isTyping}
                     onClick={() => handleReply(reply)}
-                    className="text-left rounded-xl bg-[#080810] border border-white/15 px-5 py-4 text-sm text-slate-100 hover:border-[#F5C451] hover:bg-[#1A1328] transition-colors disabled:opacity-45"
+                    className="text-left rounded-xl border px-5 py-4 text-sm transition-colors disabled:opacity-45 bg-black border-white/15 text-slate-100 hover:border-[#F5C451]/60 hover:bg-[#121216]"
                   >
-                    <span className="font-mono text-xs text-[#F5C451] mr-2.5">
+                    <span className="font-mono text-xs font-bold text-[#F5C451] mr-2.5">
                       {String.fromCharCode(65 + idx)}.
                     </span>
                     {reply.text}
@@ -1002,24 +1010,24 @@ export function InterviewShowdownPage() {
 
         {/* Reaction Phase */}
         {phase === 'REACTION' && lastReaction && (
-          <div className="rounded-2xl bg-[#080810] border border-white/15 p-6 space-y-4">
+          <div className="rounded-2xl bg-black border border-white/10 p-6 space-y-4">
             <div
               className={`inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase ${
-                lastReaction.isGood ? 'text-[#F5C451]' : 'text-rose-400'
+                lastReaction.isGood ? 'text-emerald-400' : 'text-red-400'
               }`}
             >
               <Sparkles className="w-4 h-4" />
               {lastReaction.badge}
             </div>
             <p className="text-sm text-slate-300">{lastReaction.detail}</p>
-            <div className="rounded-xl bg-[#0F172A] border border-cyan-500/30 p-4 text-sm text-cyan-200">
+            <div className="rounded-xl bg-[#0B0B0D] border border-cyan-500/35 p-4 text-sm text-cyan-200">
               {lastReaction.interviewerLine}
             </div>
             <div className="pt-2">
               <button
                 type="button"
                 onClick={nextRound}
-                className="px-6 py-2.5 rounded-lg bg-[#F5C451] text-[#080810] font-semibold text-sm hover:bg-[#f7cf6d] transition-colors"
+                className="px-6 py-2.5 rounded-lg bg-[#F5C451] text-black font-semibold text-sm hover:bg-yellow-300 transition-colors"
               >
                 Next Question
               </button>

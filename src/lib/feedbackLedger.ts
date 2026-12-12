@@ -1,7 +1,18 @@
 export type FeedbackMood = 'HAPPY' | 'NEUTRAL' | 'SAD';
 
+export interface ReviewerProfileInfo {
+  reviewerId: string;
+  handle: string;
+  department: string;
+  favoriteGame: string;
+  badge: string;
+  bio: string;
+  joinedLabel: string;
+}
+
 export interface DecodedFeedbackEntry {
   id: string;
+  reviewerId: string;
   romanRating: string;
   rating: number;
   timestamp: number;
@@ -11,7 +22,19 @@ export interface DecodedFeedbackEntry {
   comment: string;
   wasReversed: boolean;
   mascotReaction: string;
+  reviewerProfile: ReviewerProfileInfo;
 }
+
+export interface FeedbackReply {
+  id: string;
+  entryId: string;
+  authorName: string;
+  authorUid?: string;
+  text: string;
+  createdAtIST: string;
+}
+
+const REPLIES_STORAGE_KEY = 'fest_feedback_replies_v1';
 
 export const RAW_FEEDBACK_LINES: string[] = [
   'III;1796235900;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLW93bC8xMjA=;Used it at 2 AM. It judged me silently. Still useful.',
@@ -66,7 +89,6 @@ export function formatUnixSecondsIST(unixSeconds: number): string {
 
 export function fixReversedComment(rawComment: string): { comment: string; wasReversed: boolean } {
   const trimmed = rawComment.trim();
-  // Detect backward sentence: leading terminal punctuation or reversed common words
   const startsWithPunctuation = /^[.!?]/.test(trimmed);
   const hasReversedTokens = /\b(ehT|dna|won|era)\b/.test(trimmed);
   if (startsWithPunctuation || hasReversedTokens) {
@@ -78,6 +100,14 @@ export function fixReversedComment(rawComment: string): { comment: string; wasRe
   return { comment: trimmed, wasReversed: false };
 }
 
+function extractSlugFromUrl(photoUrl: string, index: number): string {
+  const match = photoUrl.match(/\/seed\/sns-([^/]+)\//i);
+  if (match && match[1]) {
+    return match[1].toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  }
+  return `guest-${index + 1}`;
+}
+
 function extractAuthorFromUrl(photoUrl: string, index: number): string {
   const match = photoUrl.match(/\/seed\/sns-([^/]+)\//i);
   if (match && match[1]) {
@@ -85,6 +115,66 @@ function extractAuthorFromUrl(photoUrl: string, index: number): string {
     return `Player ${label.charAt(0).toUpperCase()}${label.slice(1)}`;
   }
   return `Festival Guest ${index + 1}`;
+}
+
+const REVIEWER_META_BY_SLUG: Record<string, Omit<ReviewerProfileInfo, 'reviewerId'>> = {
+  owl: {
+    handle: '@night_owl',
+    department: 'Computer Science',
+    favoriteGame: 'Blackjack 21',
+    badge: '2 AM Grinder',
+    bio: 'Shows up after midnight when the blackjack dealer gets spicy. Never misses a split.',
+    joinedLabel: 'Fest Night Archive · Early Regular',
+  },
+  mom: {
+    handle: '@casino_mom',
+    department: 'Alumni & Guests',
+    favoriteGame: 'Roulette Wheel',
+    badge: 'VIP Table Legend',
+    bio: 'Came to check the college fest demo once and accidentally topped the roulette streak board.',
+    joinedLabel: 'Fest Night Archive · VIP Guest',
+  },
+  boss: {
+    handle: '@speedrun_boss',
+    department: 'Management',
+    favoriteGame: 'Coin Flip',
+    badge: 'Zero Excuses',
+    bio: 'All business, zero hesitation. Bets big on heads and finishes rounds before the timer blinks.',
+    joinedLabel: 'Fest Night Archive · High Roller',
+  },
+  spin: {
+    handle: '@spinner_pal',
+    department: 'Electronics',
+    favoriteGame: 'Roulette Wheel',
+    badge: 'Spinner Survivor',
+    bio: 'Survived a backwards comment encoding bug and now refuses to leave the festival floor.',
+    joinedLabel: 'Fest Night Archive · OG Tester',
+  },
+  enemy: {
+    handle: '@productive_rival',
+    department: 'Mechanical',
+    favoriteGame: 'Dice Roll',
+    badge: 'Converted Ally',
+    bio: 'Walked in as a skeptical rival and walked out rolling high-precision festival sixes.',
+    joinedLabel: 'Fest Night Archive · Rival Alumni',
+  },
+};
+
+function buildReviewerProfile(slug: string, authorLabel: string): ReviewerProfileInfo {
+  const reviewerId = `reviewer-${slug}`;
+  const meta = REVIEWER_META_BY_SLUG[slug];
+  if (meta) {
+    return { reviewerId, ...meta };
+  }
+  return {
+    reviewerId,
+    handle: `@${slug}`,
+    department: 'Festival Floor',
+    favoriteGame: 'Blackjack 21',
+    badge: 'Verified Reviewer',
+    bio: `${authorLabel} left verified festival floor feedback in the decoded archive.`,
+    joinedLabel: 'Fest Night Archive',
+  };
 }
 
 function getMascotReactionForReview(comment: string, rating: number): string {
@@ -130,10 +220,13 @@ export function parseFeedbackLedger(lines: string[] = RAW_FEEDBACK_LINES): Decod
       const { comment, wasReversed } = fixReversedComment(rawComment);
       const formattedDateIST = formatUnixSecondsIST(timestamp);
       const authorLabel = extractAuthorFromUrl(photoUrl, index);
+      const slug = extractSlugFromUrl(photoUrl, index);
+      const reviewerProfile = buildReviewerProfile(slug, authorLabel);
       const mascotReaction = getMascotReactionForReview(comment, rating);
 
       return {
         id: `${timestamp}-${index}`,
+        reviewerId: reviewerProfile.reviewerId,
         romanRating: romanPart.trim().toUpperCase(),
         rating,
         timestamp,
@@ -143,7 +236,32 @@ export function parseFeedbackLedger(lines: string[] = RAW_FEEDBACK_LINES): Decod
         comment,
         wasReversed,
         mascotReaction,
+        reviewerProfile,
       };
     })
     .sort((a, b) => b.timestamp - a.timestamp);
+}
+
+export function getReviewerById(reviewerId: string): DecodedFeedbackEntry | null {
+  const entries = parseFeedbackLedger();
+  return entries.find((entry) => entry.reviewerId === reviewerId || entry.id === reviewerId) || null;
+}
+
+export function loadFeedbackReplies(): Record<string, FeedbackReply[]> {
+  try {
+    const raw = localStorage.getItem(REPLIES_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, FeedbackReply[]>;
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveFeedbackReplies(repliesByEntry: Record<string, FeedbackReply[]>): void {
+  try {
+    localStorage.setItem(REPLIES_STORAGE_KEY, JSON.stringify(repliesByEntry));
+  } catch {
+    // ignore storage quota errors
+  }
 }

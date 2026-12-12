@@ -82,7 +82,7 @@ export function WalletPage() {
             Play-money ledger for FEST CASINO NIGHT. No cash deposits or withdrawals exist.
           </p>
         </div>
-        <div className="inline-flex items-center gap-2 text-xs text-slate-300 bg-[#151020] border border-white/10 px-4 py-2 rounded-lg">
+        <div className="inline-flex items-center gap-2 text-xs text-slate-300 bg-[#0B0B0D] border border-white/10 px-4 py-2 rounded-lg">
           <ShieldCheck className="w-4 h-4 text-[#F5C451]" />
           <span>Atomic ledger protection active</span>
         </div>
@@ -90,7 +90,7 @@ export function WalletPage() {
 
       {/* Balance Summary */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="rounded-2xl bg-[#151020] border border-[#F5C451]/35 p-6">
+        <div className="rounded-2xl bg-[#0B0B0D] border border-[#F5C451]/30 p-6">
           <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
             <span>Available Virtual Chips</span>
             <Coins className="w-4 h-4 text-[#F5C451]" />
@@ -99,25 +99,25 @@ export function WalletPage() {
             {(profile?.chips ?? 0).toLocaleString()}
           </div>
         </div>
-        <div className="rounded-2xl bg-[#151020] border border-white/10 p-6">
+        <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6">
           <div className="text-xs text-slate-400 mb-2">Total Chips Won</div>
           <div className="font-mono text-3xl font-bold text-emerald-400 tabular-nums">
             +{(profile?.totalWon ?? 0).toLocaleString()}
           </div>
         </div>
-        <div className="rounded-2xl bg-[#151020] border border-white/10 p-6">
+        <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6">
           <div className="text-xs text-slate-400 mb-2">Total Chips Lost</div>
-          <div className="font-mono text-3xl font-bold text-rose-400 tabular-nums">
+          <div className="font-mono text-3xl font-bold text-red-400 tabular-nums">
             -{(profile?.totalLost ?? 0).toLocaleString()}
           </div>
         </div>
       </div>
 
       {/* Transaction History */}
-      <div className="rounded-2xl bg-[#151020] border border-white/10 p-6">
+      <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <h2 className="font-display text-xl font-bold text-white">Transaction History</h2>
-          <div className="flex flex-wrap items-center gap-1.5 bg-[#080810] p-1 rounded-lg border border-white/10">
+          <div className="flex flex-wrap items-center gap-1.5 bg-black p-1 rounded-lg border border-white/10">
             {filterButtons.map((b) => (
               <button
                 key={b.value}
@@ -125,8 +125,8 @@ export function WalletPage() {
                 onClick={() => setFilter(b.value)}
                 className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
                   filter === b.value
-                    ? 'bg-[#F5C451] text-[#080810]'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-[#F5C451] text-black font-semibold'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
                 {b.label}
@@ -142,7 +142,7 @@ export function WalletPage() {
             ))}
           </div>
         ) : filteredTx.length === 0 ? (
-          <div className="py-12 text-center text-sm text-slate-400 border border-dashed border-white/10 rounded-xl">
+          <div className="py-12 text-center text-sm text-slate-500 border border-dashed border-white/10 rounded-xl">
             No transactions match this filter.
           </div>
         ) : (
@@ -158,7 +158,7 @@ export function WalletPage() {
                   <th className="py-3 font-medium">Timestamp</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10">
+              <tbody className="divide-y divide-white/5">
                 {filteredTx.map((tx) => (
                   <tr key={tx.transactionId} className="hover:bg-white/[0.02]">
                     <td className="py-3 pr-4 font-medium text-white whitespace-nowrap">
@@ -169,7 +169,7 @@ export function WalletPage() {
                     </td>
                     <td
                       className={`py-3 pr-4 font-mono font-semibold tabular-nums whitespace-nowrap ${
-                        tx.amount >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                        tx.amount >= 0 ? 'text-emerald-400' : 'text-red-400'
                       }`}
                     >
                       {tx.amount > 0 ? `+${tx.amount}` : tx.amount}
@@ -177,10 +177,10 @@ export function WalletPage() {
                     <td className="py-3 pr-4 font-mono text-xs text-slate-300 tabular-nums whitespace-nowrap">
                       {tx.previousBalance.toLocaleString()} → {tx.newBalance.toLocaleString()}
                     </td>
-                    <td className="py-3 pr-4 text-xs text-slate-300 max-w-xs truncate">
+                    <td className="py-3 pr-4 text-xs text-slate-400 max-w-xs truncate">
                       {tx.note} ({tx.gameId})
                     </td>
-                    <td className="py-3 text-xs text-slate-400 whitespace-nowrap">
+                    <td className="py-3 text-xs text-slate-500 whitespace-nowrap">
                       {formatTimestamp(tx.createdAt)}
                     </td>
                   </tr>
@@ -192,12 +192,12 @@ export function WalletPage() {
       </div>
 
       {/* Recent Game Activity */}
-      <div className="rounded-2xl bg-[#151020] border border-white/10 p-6">
+      <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6">
         <h2 className="font-display text-xl font-bold text-white mb-4">Recent Game Activity</h2>
         {games.length === 0 ? (
-          <div className="py-8 text-center text-sm text-slate-400">No games played yet.</div>
+          <div className="py-8 text-center text-sm text-slate-500">No games played yet.</div>
         ) : (
-          <div className="divide-y divide-white/10">
+          <div className="divide-y divide-white/5">
             {games.map((g) => (
               <div key={g.gameId} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
@@ -211,7 +211,7 @@ export function WalletPage() {
                 <div className="flex items-center gap-4 font-mono text-xs tabular-nums">
                   <span className="text-slate-400">Bet: {g.betAmount}</span>
                   <span className="text-slate-300">Payout: {g.payout}</span>
-                  <span className={g.profit >= 0 ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>
+                  <span className={g.profit >= 0 ? 'text-emerald-400 font-bold' : 'text-red-400 font-bold'}>
                     {g.profit > 0 ? `+${g.profit}` : g.profit}
                   </span>
                 </div>

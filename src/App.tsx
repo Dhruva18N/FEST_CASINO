@@ -50,7 +50,7 @@ export default function App() {
                   <div
                     aria-hidden={!admitted}
                     inert={!admitted}
-                    className="min-h-screen flex flex-col bg-[#080810] text-white"
+                    className="min-h-screen flex flex-col bg-black text-slate-100"
                   >
                     <Navbar />
                     <TimeMachineBar />
@@ -81,14 +81,8 @@ export default function App() {
                         </ProtectedRoute>
                       }
                     />
-                    <Route
-                      path="/profile"
-                      element={
-                        <ProtectedRoute>
-                          <ProfilePage />
-                        </ProtectedRoute>
-                      }
-                    />
+                    <Route path="/profile" element={<ProfilePage />} />
+                    <Route path="/profile/:playerId" element={<ProfilePage />} />
                     <Route
                       path="/games/blackjack"
                       element={

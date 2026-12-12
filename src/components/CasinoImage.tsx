@@ -14,11 +14,11 @@ export function CasinoImage({ src, alt, className = '', fallbackLabel }: CasinoI
   if (failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#151020] via-[#1C1430] to-[#080810] text-[#F5C451]/80 ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#0B0B0D] via-[#13110B] to-black text-[#F5C451] ${className}`}
         role="img"
         aria-label={alt}
       >
-        <Sparkles className="w-8 h-8 mb-2 opacity-70" />
+        <Sparkles className="w-8 h-8 mb-2 opacity-75" />
         <span className="font-display text-sm tracking-wider text-slate-300">
           {fallbackLabel || alt}
         </span>

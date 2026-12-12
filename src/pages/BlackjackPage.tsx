@@ -44,8 +44,8 @@ const SUIT_SYMBOL: Record<Card['suit'], string> = {
 function PlayingCard({ card, hidden = false }: { card?: Card; hidden?: boolean }) {
   if (hidden || !card) {
     return (
-      <div className="w-20 h-28 sm:w-24 sm:h-32 rounded-xl bg-gradient-to-br from-[#23193D] to-[#110C1D] border-2 border-[#F5C451]/50 flex items-center justify-center shadow-lg">
-        <div className="w-12 h-20 rounded-lg border border-[#F5C451]/30 flex items-center justify-center font-display text-[#F5C451]/70 text-sm">
+      <div className="w-20 h-28 sm:w-24 sm:h-32 rounded-xl bg-gradient-to-br from-[#1C1608] to-black border-2 border-[#F5C451]/60 flex items-center justify-center shadow-lg">
+        <div className="w-12 h-20 rounded-lg border border-[#F5C451]/35 flex items-center justify-center font-display text-[#F5C451]/80 text-sm">
           FCN
         </div>
       </div>
@@ -54,7 +54,7 @@ function PlayingCard({ card, hidden = false }: { card?: Card; hidden?: boolean }
 
   const isRed = card.suit === 'H' || card.suit === 'D';
   return (
-    <div className="w-20 h-28 sm:w-24 sm:h-32 rounded-xl bg-white text-slate-900 border border-slate-300 p-2.5 flex flex-col justify-between shadow-lg select-none">
+    <div className="playing-card w-20 h-28 sm:w-24 sm:h-32 rounded-xl bg-white text-slate-900 border border-slate-300 p-2.5 flex flex-col justify-between shadow-lg select-none">
       <div className={`text-left leading-none font-bold ${isRed ? 'text-rose-600' : 'text-slate-900'}`}>
         <div className="text-base sm:text-lg font-mono">{card.rank}</div>
         <div className="text-sm">{SUIT_SYMBOL[card.suit]}</div>
@@ -239,7 +239,7 @@ export function BlackjackPage() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <Link to="/games" className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white mb-2">
+          <Link to="/games" className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-[#F5C451] mb-2">
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to Games
           </Link>
@@ -248,7 +248,7 @@ export function BlackjackPage() {
             Dealer stands on 17 · Blackjack pays 3:2 · Win pays 1:1 · Push refunds stake
           </p>
         </div>
-        <div className="rounded-xl bg-[#151020] border border-[#F5C451]/30 px-4 py-2.5 text-right">
+        <div className="rounded-xl bg-[#0B0B0D] border border-[#F5C451]/30 px-4 py-2.5 text-right">
           <div className="text-xs text-slate-400">Wallet Balance</div>
           <div className="font-mono text-lg font-bold text-[#F5C451] tabular-nums">
             {balance.toLocaleString()} chips
@@ -257,7 +257,7 @@ export function BlackjackPage() {
       </div>
 
       {/* Casino Felt Table */}
-      <div className="rounded-3xl bg-gradient-to-b from-[#0E3B2A] to-[#082219] border-2 border-[#F5C451]/30 p-6 sm:p-10 shadow-2xl space-y-10">
+      <div className="rounded-3xl bg-gradient-to-b from-[#0E3B2A] to-[#082219] border-2 border-[#F5C451]/60 p-6 sm:p-10 shadow-xl space-y-10">
         {/* Dealer Zone */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
@@ -327,7 +327,7 @@ export function BlackjackPage() {
       </div>
 
       {/* Controls */}
-      <div className="rounded-2xl bg-[#151020] border border-white/10 p-6">
+      <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6">
         {phase === 'BETTING' && (
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <BetControl bet={bet} setBet={setBet} balance={balance} disabled={busy} />
@@ -335,7 +335,7 @@ export function BlackjackPage() {
               type="button"
               disabled={!validBet || busy}
               onClick={handleDeal}
-              className="px-8 py-3.5 rounded-lg bg-[#F5C451] text-[#080810] font-semibold text-sm hover:bg-[#f7cf6d] transition-colors disabled:opacity-40 whitespace-nowrap"
+              className="px-8 py-3.5 rounded-lg bg-[#F5C451] text-black font-semibold text-sm hover:bg-yellow-300 transition-colors disabled:opacity-40 whitespace-nowrap"
             >
               {busy ? 'Dealing...' : 'Deal Cards'}
             </button>
@@ -348,7 +348,7 @@ export function BlackjackPage() {
               type="button"
               disabled={busy}
               onClick={handleHit}
-              className="px-7 py-3 rounded-lg bg-[#F5C451] text-[#080810] font-semibold text-sm hover:bg-[#f7cf6d] transition-colors disabled:opacity-40"
+              className="px-7 py-3 rounded-lg bg-[#F5C451] text-black font-semibold text-sm hover:bg-yellow-300 transition-colors disabled:opacity-40"
             >
               Hit
             </button>
@@ -356,7 +356,7 @@ export function BlackjackPage() {
               type="button"
               disabled={busy}
               onClick={handleStand}
-              className="px-7 py-3 rounded-lg bg-purple-600 text-white font-semibold text-sm hover:bg-purple-500 transition-colors disabled:opacity-40"
+              className="px-7 py-3 rounded-lg bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-500 transition-colors disabled:opacity-40"
             >
               Stand
             </button>
@@ -365,13 +365,13 @@ export function BlackjackPage() {
 
         {phase === 'FINISHED' && (
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-slate-400">
               Hand settled atomically. Ready for another round?
             </p>
             <button
               type="button"
               onClick={resetTable}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#F5C451] text-[#080810] font-semibold text-sm hover:bg-[#f7cf6d] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#F5C451] text-black font-semibold text-sm hover:bg-yellow-300 transition-colors"
             >
               <RefreshCw className="w-4 h-4" />
               New Game

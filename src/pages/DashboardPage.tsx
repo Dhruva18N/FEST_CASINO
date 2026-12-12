@@ -114,7 +114,7 @@ export function DashboardPage() {
   if (!profile) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-6">
-        <div className="h-10 w-64 rounded-lg bg-white/5 animate-pulse" />
+        <div className="h-10 w-64 rounded-lg bg-white/10 animate-pulse" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="h-28 rounded-xl bg-white/5 animate-pulse" />
@@ -159,13 +159,13 @@ export function DashboardPage() {
         <div className="flex items-center gap-3">
           <Link
             to="/tables"
-            className="px-4 py-2.5 rounded-lg border border-white/15 text-sm font-medium text-white hover:border-[#F5C451]/60 transition-colors whitespace-nowrap"
+            className="px-4 py-2.5 rounded-lg border border-white/15 bg-[#0B0B0D] text-sm font-medium text-white hover:border-[#F5C451]/50 transition-colors whitespace-nowrap"
           >
             Live Tables
           </Link>
           <Link
             to="/games"
-            className="px-4 py-2.5 rounded-lg bg-[#F5C451] text-[#080810] text-sm font-semibold hover:bg-[#f7cf6d] transition-colors whitespace-nowrap"
+            className="px-4 py-2.5 rounded-lg bg-[#F5C451] text-black text-sm font-semibold hover:bg-amber-300 transition-colors whitespace-nowrap"
           >
             Play Games
           </Link>
@@ -174,7 +174,7 @@ export function DashboardPage() {
 
       {/* Primary KPI Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-2xl bg-[#151020] border border-[#F5C451]/30 p-5">
+        <div className="rounded-2xl bg-[#0B0B0D] border border-[#F5C451]/30 p-5">
           <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
             <span>Available Balance</span>
             <Coins className="w-4 h-4 text-[#F5C451]" />
@@ -184,31 +184,31 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl bg-[#151020] border border-white/10 p-5">
+        <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-5">
           <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
             <span>Leaderboard Rank</span>
-            <Trophy className="w-4 h-4 text-purple-400" />
+            <Trophy className="w-4 h-4 text-yellow-300" />
           </div>
           <div className="font-mono text-2xl sm:text-3xl font-bold text-white tabular-nums">
             {rank ? `#${rank}` : '—'}
           </div>
         </div>
 
-        <div className="rounded-2xl bg-[#151020] border border-white/10 p-5">
+        <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-5">
           <div className="text-xs text-slate-400 mb-2">Total Won / Lost</div>
           <div className="font-mono text-lg font-bold tabular-nums">
             <span className="text-emerald-400">+{profile.totalWon.toLocaleString()}</span>
-            <span className="text-slate-500 mx-1.5">/</span>
-            <span className="text-rose-400">-{profile.totalLost.toLocaleString()}</span>
+            <span className="text-slate-600 mx-1.5">/</span>
+            <span className="text-red-400">-{profile.totalLost.toLocaleString()}</span>
           </div>
         </div>
 
-        <div className="rounded-2xl bg-[#151020] border border-white/10 p-5">
+        <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-5">
           <div className="text-xs text-slate-400 mb-2">Record & Win Rate</div>
           <div className="font-mono text-lg font-bold text-white tabular-nums">
             {profile.wins}W · {profile.losses}L ({winPct}%)
           </div>
-          <div className="text-xs text-slate-400 mt-1 tabular-nums">
+          <div className="text-xs text-slate-500 mt-1 tabular-nums">
             {profile.gamesPlayed} games played
           </div>
         </div>
@@ -216,14 +216,14 @@ export function DashboardPage() {
 
       {/* Quick Play & Active Table */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-8 rounded-2xl bg-[#151020] border border-white/10 p-6">
+        <div className="lg:col-span-8 rounded-2xl bg-[#0B0B0D] border border-white/10 p-6">
           <h2 className="font-display text-lg font-bold text-white mb-4">Quick Play</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {quickGames.map((g) => (
               <Link
                 key={g.to}
                 to={g.to}
-                className="rounded-xl bg-[#080810] border border-white/10 p-4 hover:border-[#F5C451]/60 transition-colors flex flex-col justify-between"
+                className="rounded-xl bg-black border border-white/10 p-4 hover:border-[#F5C451]/60 transition-colors flex flex-col justify-between"
               >
                 <div>
                   <div className="text-sm font-semibold text-white">{g.label}</div>
@@ -238,10 +238,10 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-4 rounded-2xl bg-[#151020] border border-white/10 p-6 flex flex-col justify-between">
+        <div className="lg:col-span-4 rounded-2xl bg-[#0B0B0D] border border-white/10 p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 text-xs text-slate-400 mb-2">
-              <Users className="w-4 h-4 text-purple-400" />
+              <Users className="w-4 h-4 text-emerald-400" />
               <span>Active Table Lobby</span>
             </div>
             {activeTable ? (
@@ -265,14 +265,14 @@ export function DashboardPage() {
               <>
                 <Link
                   to="/tables"
-                  className="flex-1 text-center px-3 py-2 rounded-lg bg-[#080810] border border-white/15 text-xs font-medium text-white hover:border-[#F5C451]/50"
+                  className="flex-1 text-center px-3 py-2 rounded-lg bg-black border border-white/15 text-xs font-medium text-white hover:border-[#F5C451]/60"
                 >
                   View Lobby
                 </Link>
                 <button
                   type="button"
                   onClick={handleLeaveActiveTable}
-                  className="px-3 py-2 rounded-lg border border-rose-500/40 text-xs font-medium text-rose-300 hover:bg-rose-500/10"
+                  className="px-3 py-2 rounded-lg border border-red-500/35 text-xs font-medium text-red-400 hover:bg-red-500/10"
                 >
                   Leave
                 </button>
@@ -280,7 +280,7 @@ export function DashboardPage() {
             ) : (
               <Link
                 to="/tables"
-                className="w-full text-center px-4 py-2 rounded-lg bg-purple-600/25 border border-purple-500/40 text-xs font-semibold text-purple-200 hover:bg-purple-600/35"
+                className="w-full text-center px-4 py-2 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25"
               >
                 Browse Live Tables
               </Link>
@@ -291,7 +291,7 @@ export function DashboardPage() {
 
       {/* Recent Games & Recent Transactions */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl bg-[#151020] border border-white/10 p-6">
+        <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-display text-lg font-bold text-white">Recent Game History</h2>
             <Link to="/wallet" className="text-xs text-[#F5C451] hover:underline">
@@ -299,11 +299,11 @@ export function DashboardPage() {
             </Link>
           </div>
           {recentGames.length === 0 ? (
-            <div className="py-8 text-center text-sm text-slate-400 border border-dashed border-white/10 rounded-xl">
+            <div className="py-8 text-center text-sm text-slate-500 border border-dashed border-white/10 rounded-xl">
               No rounds played yet. Place your first bet!
             </div>
           ) : (
-            <div className="divide-y divide-white/10">
+            <div className="divide-y divide-white/5">
               {recentGames.map((g) => (
                 <div key={g.gameId} className="py-3 flex items-center justify-between gap-4">
                   <div className="min-w-0">
@@ -317,7 +317,7 @@ export function DashboardPage() {
                       g.profit > 0
                         ? 'text-emerald-400'
                         : g.profit < 0
-                        ? 'text-rose-400'
+                        ? 'text-red-400'
                         : 'text-slate-300'
                     }`}
                   >
@@ -329,7 +329,7 @@ export function DashboardPage() {
           )}
         </div>
 
-        <div className="rounded-2xl bg-[#151020] border border-white/10 p-6">
+        <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-display text-lg font-bold text-white">Recent Transactions</h2>
             <Link to="/wallet" className="text-xs text-[#F5C451] hover:underline">
@@ -337,11 +337,11 @@ export function DashboardPage() {
             </Link>
           </div>
           {recentTx.length === 0 ? (
-            <div className="py-8 text-center text-sm text-slate-400 border border-dashed border-white/10 rounded-xl">
+            <div className="py-8 text-center text-sm text-slate-500 border border-dashed border-white/10 rounded-xl">
               No transactions recorded yet.
             </div>
           ) : (
-            <div className="divide-y divide-white/10">
+            <div className="divide-y divide-white/5">
               {recentTx.map((t) => (
                 <div key={t.transactionId} className="py-3 flex items-center justify-between gap-4">
                   <div className="min-w-0">
@@ -351,7 +351,7 @@ export function DashboardPage() {
                   <div className="text-right shrink-0">
                     <div
                       className={`font-mono text-sm font-semibold tabular-nums ${
-                        t.amount > 0 ? 'text-emerald-400' : 'text-rose-400'
+                        t.amount > 0 ? 'text-emerald-400' : 'text-red-400'
                       }`}
                     >
                       {t.amount > 0 ? `+${t.amount}` : t.amount}

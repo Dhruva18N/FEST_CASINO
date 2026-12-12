@@ -8,15 +8,16 @@
 
 @layer base {
   html {
-    background-color: #080810;
-    color: #ffffff;
+    background-color: #000000;
+    color: #f8fafc;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
 
   body {
     min-height: 100vh;
-    background-color: #080810;
+    background-color: #000000;
+    color: #f8fafc;
     overflow-x: hidden;
   }
 }
@@ -248,6 +249,7 @@ body.era-1999,
 body.era-1999 .min-h-screen {
   font-family: "Comic Sans MS", "Comic Sans", "Times New Roman", serif !important;
   background-color: #0b1026 !important;
+  color: #f8fafc !important;
   background-image:
     radial-gradient(#facc15 1.2px, transparent 1.2px),
     radial-gradient(#38bdf8 1px, transparent 1px) !important;
@@ -271,9 +273,9 @@ body.era-1999 .era-tm-bar {
   border-width: 2px !important;
 }
 
-body.era-1999 .rounded-2xl:not(button):not(a),
-body.era-1999 .rounded-3xl:not(button):not(a),
-body.era-1999 .rounded-xl:not(button):not(a) {
+body.era-1999 .rounded-2xl:not(button):not(a):not(.playing-card),
+body.era-1999 .rounded-3xl:not(button):not(a):not(.playing-card),
+body.era-1999 .rounded-xl:not(button):not(a):not(.playing-card) {
   border-radius: 2px !important;
   border: 3px outset #cbd5e1 !important;
   background-color: #131b3a !important;
@@ -296,6 +298,7 @@ body.era-1999 .era-1999-pixel-mascot {
 body.era-2010,
 body.era-2010 .min-h-screen {
   background: radial-gradient(circle at top, #1e3a5f 0%, #0f172a 55%, #090d1a 100%) !important;
+  color: #f8fafc !important;
 }
 
 body.era-2010 header,
@@ -305,8 +308,9 @@ body.era-2010 .era-tm-bar {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
 
-body.era-2010 .rounded-2xl:not(button):not(a),
-body.era-2010 .rounded-3xl:not(button):not(a) {
+body.era-2010 .rounded-2xl:not(button):not(a):not(.playing-card),
+body.era-2010 .rounded-3xl:not(button):not(a):not(.playing-card),
+body.era-2010 .rounded-xl:not(button):not(a):not(.playing-card) {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(30, 41, 59, 0.92) 48%, rgba(15, 23, 42, 0.96) 100%) !important;
   border: 1px solid rgba(148, 163, 184, 0.4) !important;
   box-shadow:
@@ -339,6 +343,7 @@ body.era-2077,
 body.era-2077 .min-h-screen {
   font-family: "Orbitron", "Plus Jakarta Sans", sans-serif !important;
   background-color: #03040a !important;
+  color: #f8fafc !important;
   background-image:
     linear-gradient(rgba(34, 211, 238, 0.06) 1px, transparent 1px),
     linear-gradient(90deg, rgba(217, 70, 239, 0.06) 1px, transparent 1px) !important;
@@ -362,9 +367,9 @@ body.era-2077 .era-tm-bar {
   box-shadow: 0 0 18px rgba(34, 211, 238, 0.16);
 }
 
-body.era-2077 .rounded-2xl:not(button):not(a),
-body.era-2077 .rounded-3xl:not(button):not(a),
-body.era-2077 .rounded-xl:not(button):not(a) {
+body.era-2077 .rounded-2xl:not(button):not(a):not(.playing-card),
+body.era-2077 .rounded-3xl:not(button):not(a):not(.playing-card),
+body.era-2077 .rounded-xl:not(button):not(a):not(.playing-card) {
   background: rgba(8, 12, 26, 0.88) !important;
   border: 1px solid rgba(34, 211, 238, 0.45) !important;
   box-shadow: 0 0 16px rgba(34, 211, 238, 0.14), inset 0 0 14px rgba(217, 70, 239, 0.08) !important;

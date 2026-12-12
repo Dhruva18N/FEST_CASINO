@@ -96,7 +96,7 @@ export function VipReservationForm() {
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6">
-      <div className="rounded-2xl bg-[#151020] border border-white/10 p-6 sm:p-8">
+      <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6 sm:p-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-5 mb-6">
           <div>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
@@ -121,7 +121,7 @@ export function VipReservationForm() {
         </div>
 
         {reservedReceipt ? (
-          <div className="rounded-xl bg-[#080810] border border-emerald-500/40 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="rounded-xl bg-emerald-500/15 border border-emerald-400/35 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" />
               <div>
@@ -144,22 +144,22 @@ export function VipReservationForm() {
                   Player Alias (3–30 chars)
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                  <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
                   <input
                     id="vip-alias"
                     type="text"
                     value={values.alias}
                     onChange={(e) => updateField('alias', e.target.value)}
                     placeholder="Lucky Ace"
-                    className={`w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#080810] border text-sm text-white placeholder:text-slate-500 focus:outline-none ${
+                    className={`w-full pl-10 pr-4 py-2.5 rounded-lg bg-black border text-sm text-white placeholder:text-slate-600 focus:outline-none ${
                       errors.alias
-                        ? 'border-amber-400 focus:border-amber-300'
+                        ? 'border-red-400 focus:border-red-400'
                         : 'border-white/15 focus:border-[#F5C451]'
                     }`}
                   />
                 </div>
                 {errors.alias && (
-                  <p className="text-xs text-amber-300 mt-1.5 leading-snug">{errors.alias}</p>
+                  <p className="text-xs text-red-400 mt-1.5 leading-snug">{errors.alias}</p>
                 )}
               </div>
 
@@ -169,22 +169,22 @@ export function VipReservationForm() {
                   Festival Email
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                  <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
                   <input
                     id="vip-email"
                     type="email"
                     value={values.email}
                     onChange={(e) => updateField('email', e.target.value)}
                     placeholder="name@example.com"
-                    className={`w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#080810] border text-sm text-white placeholder:text-slate-500 focus:outline-none ${
+                    className={`w-full pl-10 pr-4 py-2.5 rounded-lg bg-black border text-sm text-white placeholder:text-slate-600 focus:outline-none ${
                       errors.email
-                        ? 'border-amber-400 focus:border-amber-300'
+                        ? 'border-red-400 focus:border-red-400'
                         : 'border-white/15 focus:border-[#F5C451]'
                     }`}
                   />
                 </div>
                 {errors.email && (
-                  <p className="text-xs text-amber-300 mt-1.5 leading-snug">{errors.email}</p>
+                  <p className="text-xs text-red-400 mt-1.5 leading-snug">{errors.email}</p>
                 )}
               </div>
 
@@ -194,22 +194,22 @@ export function VipReservationForm() {
                   Mobile Number (10 digits)
                 </label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                  <Phone className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
                   <input
                     id="vip-phone"
                     type="tel"
                     value={values.phone}
                     onChange={(e) => updateField('phone', e.target.value)}
                     placeholder="9876543210"
-                    className={`w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#080810] border text-sm text-white placeholder:text-slate-500 focus:outline-none ${
+                    className={`w-full pl-10 pr-4 py-2.5 rounded-lg bg-black border text-sm text-white placeholder:text-slate-600 focus:outline-none ${
                       errors.phone
-                        ? 'border-amber-400 focus:border-amber-300'
+                        ? 'border-red-400 focus:border-red-400'
                         : 'border-white/15 focus:border-[#F5C451]'
                     }`}
                   />
                 </div>
                 {errors.phone && (
-                  <p className="text-xs text-amber-300 mt-1.5 leading-snug">{errors.phone}</p>
+                  <p className="text-xs text-red-400 mt-1.5 leading-snug">{errors.phone}</p>
                 )}
               </div>
 
@@ -219,22 +219,22 @@ export function VipReservationForm() {
                   Opening Wager Limit (10–500 chips)
                 </label>
                 <div className="relative">
-                  <Coins className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                  <Coins className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
                   <input
                     id="vip-wager"
                     type="number"
                     value={values.wager}
                     onChange={(e) => updateField('wager', e.target.value)}
                     placeholder="100"
-                    className={`w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#080810] border text-sm text-white font-mono tabular-nums placeholder:text-slate-500 focus:outline-none ${
+                    className={`w-full pl-10 pr-4 py-2.5 rounded-lg bg-black border text-sm text-white font-mono tabular-nums placeholder:text-slate-600 focus:outline-none ${
                       errors.wager
-                        ? 'border-amber-400 focus:border-amber-300'
+                        ? 'border-red-400 focus:border-red-400'
                         : 'border-white/15 focus:border-[#F5C451]'
                     }`}
                   />
                 </div>
                 {errors.wager && (
-                  <p className="text-xs text-amber-300 mt-1.5 leading-snug">{errors.wager}</p>
+                  <p className="text-xs text-red-400 mt-1.5 leading-snug">{errors.wager}</p>
                 )}
               </div>
 
@@ -244,28 +244,28 @@ export function VipReservationForm() {
                   Festival Night Date (Today or Future)
                 </label>
                 <div className="relative">
-                  <Calendar className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                  <Calendar className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
                   <input
                     id="vip-date"
                     type="date"
                     value={values.date}
                     onChange={(e) => updateField('date', e.target.value)}
-                    className={`w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#080810] border text-sm text-white focus:outline-none ${
+                    className={`w-full pl-10 pr-4 py-2.5 rounded-lg bg-black border text-sm text-white focus:outline-none ${
                       errors.date
-                        ? 'border-amber-400 focus:border-amber-300'
+                        ? 'border-red-400 focus:border-red-400'
                         : 'border-white/15 focus:border-[#F5C451]'
                     }`}
                   />
                 </div>
                 {errors.date && (
-                  <p className="text-xs text-amber-300 mt-1.5 leading-snug">{errors.date}</p>
+                  <p className="text-xs text-red-400 mt-1.5 leading-snug">{errors.date}</p>
                 )}
               </div>
 
               <div className="flex items-end">
                 <button
                   type="submit"
-                  className="w-full py-2.5 px-5 rounded-lg bg-[#F5C451] text-[#080810] text-sm font-semibold hover:bg-[#f7cf6d] transition-colors whitespace-nowrap"
+                  className="w-full py-2.5 px-5 rounded-lg bg-[#F5C451] text-black text-sm font-semibold hover:bg-amber-300 transition-colors whitespace-nowrap"
                 >
                   Confirm VIP Reservation
                 </button>

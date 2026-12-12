@@ -86,7 +86,7 @@ export function HomePage() {
   return (
     <div className="space-y-20 pb-12">
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-white/10">
+      <section className="relative overflow-hidden border-b border-white/10 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center">
@@ -99,7 +99,7 @@ export function HomePage() {
               >
                 THE NIGHT IS YOURS.
               </h1>
-              <p className="text-sm font-semibold tracking-[0.16em] text-purple-300 mb-4">
+              <p className="text-sm font-semibold tracking-[0.16em] text-emerald-400 mb-4">
                 PLAY. COMPETE. CONQUER.
               </p>
               <p className="text-base text-slate-300 leading-relaxed max-w-xl mb-8">
@@ -109,20 +109,20 @@ export function HomePage() {
               <div className="flex flex-wrap items-center gap-4">
                 <RunawayButton
                   to={user ? '/dashboard' : '/register'}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#F5C451] text-[#080810] font-semibold text-sm hover:bg-[#f7cf6d] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#F5C451] text-black font-semibold text-sm hover:bg-amber-300 transition-colors whitespace-nowrap"
                 >
                   ENTER THE CASINO
                   <ArrowRight className="w-4 h-4" />
                 </RunawayButton>
                 <Link
                   to="/games"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-white/20 text-white font-medium text-sm hover:border-[#F5C451]/60 hover:bg-white/5 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-white/20 bg-[#0B0B0D] text-white font-medium text-sm hover:border-[#F5C451]/60 transition-colors whitespace-nowrap"
                 >
                   EXPLORE GAMES
                 </Link>
                 <Link
                   to="/showdown"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-cyan-400/35 text-cyan-300 font-medium text-sm hover:bg-cyan-400/10 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-red-500/40 bg-red-500/10 text-red-300 font-medium text-sm hover:bg-red-500/20 transition-colors whitespace-nowrap"
                 >
                   INTERVIEW SHOWDOWN
                 </Link>
@@ -130,14 +130,14 @@ export function HomePage() {
             </div>
 
             <div className="lg:col-span-6 relative">
-              <div className="relative rounded-2xl overflow-hidden border border-white/10 h-full min-h-[300px] lg:min-h-[420px] bg-[#151020]">
+              <div className="relative rounded-2xl overflow-hidden border border-[#F5C451]/30 h-full min-h-[300px] lg:min-h-[420px] bg-[#0B0B0D]">
                 <CasinoImage
                   src={GAME_IMAGES.HERO}
                   alt="Fest Casino Night VIP Lounge"
                   className="w-full h-full object-cover"
                   fallbackLabel="FEST CASINO NIGHT"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080810]/85 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-xs text-slate-200">
                   <span>Virtual Chips Only · 1,000 Starting Bonus</span>
                   <span className="font-mono tabular-nums text-[#F5C451]">10–500 Chip Limits</span>
@@ -148,25 +148,25 @@ export function HomePage() {
 
           {/* Live Database Stats Strip */}
           <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 border-t border-white/10 pt-8">
-            <div className="rounded-xl bg-[#151020]/70 border border-white/10 p-5">
+            <div className="rounded-xl bg-[#0B0B0D] border border-white/10 p-5">
               <div className="text-xs text-slate-400 mb-1">Registered Players</div>
               <div className="font-mono text-2xl font-bold text-white tabular-nums">
                 {statsLoaded ? registeredPlayers.toLocaleString() : '—'}
               </div>
             </div>
-            <div className="rounded-xl bg-[#151020]/70 border border-white/10 p-5">
+            <div className="rounded-xl bg-[#0B0B0D] border border-white/10 p-5">
               <div className="text-xs text-slate-400 mb-1">Active Tables</div>
-              <div className="font-mono text-2xl font-bold text-white tabular-nums">
+              <div className="font-mono text-2xl font-bold text-emerald-400 tabular-nums">
                 {statsLoaded ? activeTablesCount.toLocaleString() : '—'}
               </div>
             </div>
-            <div className="rounded-xl bg-[#151020]/70 border border-white/10 p-5">
+            <div className="rounded-xl bg-[#0B0B0D] border border-white/10 p-5">
               <div className="text-xs text-slate-400 mb-1">Games Played</div>
-              <div className="font-mono text-2xl font-bold text-white tabular-nums">
+              <div className="font-mono text-2xl font-bold text-yellow-300 tabular-nums">
                 {statsLoaded ? gamesPlayedTotal.toLocaleString() : '—'}
               </div>
             </div>
-            <div className="rounded-xl bg-[#151020]/70 border border-white/10 p-5">
+            <div className="rounded-xl bg-[#0B0B0D] border border-[#F5C451]/30 p-5">
               <div className="text-xs text-slate-400 mb-1">Chips in Circulation</div>
               <div className="font-mono text-2xl font-bold text-[#F5C451] tabular-nums">
                 {statsLoaded ? chipsInCirculation.toLocaleString() : '—'}
@@ -197,9 +197,9 @@ export function HomePage() {
             <Link
               key={game.title}
               to={game.path}
-              className="group rounded-2xl bg-[#151020] border border-white/10 overflow-hidden hover:border-[#F5C451]/50 transition-colors flex flex-col"
+              className="group rounded-2xl bg-[#0B0B0D] border border-white/10 overflow-hidden hover:border-[#F5C451]/50 transition-colors flex flex-col"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-[#0D0A16]">
+              <div className="aspect-[4/3] overflow-hidden bg-black">
                 <CasinoImage
                   src={game.image}
                   alt={game.title}
@@ -207,10 +207,10 @@ export function HomePage() {
                 />
               </div>
               <div className="p-5 flex-1 flex flex-col">
-                <div className="text-xs text-[#F5C451] mb-1.5">{game.payout}</div>
+                <div className="text-xs font-medium text-[#F5C451] mb-1.5">{game.payout}</div>
                 <h3 className="font-display text-lg font-bold text-white mb-2">{game.title}</h3>
                 <p className="text-sm text-slate-400 leading-relaxed flex-1">{game.desc}</p>
-                <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-medium text-white group-hover:text-[#F5C451] transition-colors">
+                <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-medium text-slate-200 group-hover:text-[#F5C451] transition-colors">
                   <span>Play Table</span>
                   <ArrowRight className="w-4 h-4" />
                 </div>
@@ -226,22 +226,22 @@ export function HomePage() {
           How It Works
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="rounded-2xl bg-[#151020] border border-white/10 p-6">
+          <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6">
             <div className="font-mono text-sm font-semibold text-[#F5C451] mb-2">01. Claim Starting Stack</div>
             <h3 className="text-lg font-semibold text-white mb-2">Register Once</h3>
             <p className="text-sm text-slate-400 leading-relaxed">
               Sign up with your college details or Google account to receive exactly 1,000 virtual chips automatically.
             </p>
           </div>
-          <div className="rounded-2xl bg-[#151020] border border-white/10 p-6">
-            <div className="font-mono text-sm font-semibold text-[#F5C451] mb-2">02. Pick Your Game</div>
+          <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6">
+            <div className="font-mono text-sm font-semibold text-emerald-400 mb-2">02. Pick Your Game</div>
             <h3 className="text-lg font-semibold text-white mb-2">Join Tables & Wager</h3>
             <p className="text-sm text-slate-400 leading-relaxed">
               Take a seat at live festival lobbies and wager 10 to 500 chips per round on Blackjack, Roulette, Dice, or Coin Flip.
             </p>
           </div>
-          <div className="rounded-2xl bg-[#151020] border border-white/10 p-6">
-            <div className="font-mono text-sm font-semibold text-[#F5C451] mb-2">03. Conquer the Night</div>
+          <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6">
+            <div className="font-mono text-sm font-semibold text-yellow-300 mb-2">03. Conquer the Night</div>
             <h3 className="text-lg font-semibold text-white mb-2">Climb the Leaderboard</h3>
             <p className="text-sm text-slate-400 leading-relaxed">
               Every verified payout updates the live leaderboard immediately as players compete for the gold crown.
@@ -252,7 +252,7 @@ export function HomePage() {
 
       {/* Top Three Players & Casino Rules */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-7 rounded-2xl bg-[#151020] border border-white/10 p-6 sm:p-8">
+        <div className="lg:col-span-7 rounded-2xl bg-[#0B0B0D] border border-white/10 p-6 sm:p-8">
           <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="font-display text-2xl font-bold text-white">Top Three Players</h2>
@@ -264,7 +264,7 @@ export function HomePage() {
           </div>
 
           {topThree.length === 0 ? (
-            <div className="py-10 text-center text-sm text-slate-400 border border-dashed border-white/10 rounded-xl">
+            <div className="py-10 text-center text-sm text-slate-500 border border-dashed border-white/10 rounded-xl">
               No players registered yet. Be the first to claim 1,000 starting chips!
             </div>
           ) : (
@@ -272,7 +272,7 @@ export function HomePage() {
               {topThree.map((player, index) => (
                 <div
                   key={player.uid}
-                  className="flex items-center justify-between gap-4 rounded-xl bg-[#080810] border border-white/10 px-4 py-3.5"
+                  className="flex items-center justify-between gap-4 rounded-xl bg-black border border-white/10 px-4 py-3.5"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div
@@ -280,8 +280,8 @@ export function HomePage() {
                         index === 0
                           ? 'bg-[#F5C451]/20 text-[#F5C451] border border-[#F5C451]/40'
                           : index === 1
-                          ? 'bg-slate-300/15 text-slate-200 border border-slate-300/30'
-                          : 'bg-amber-700/20 text-amber-300 border border-amber-600/30'
+                          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/35'
+                          : 'bg-red-500/20 text-red-300 border border-red-500/35'
                       }`}
                     >
                       {index === 0 ? <Crown className="w-4 h-4" /> : `#${index + 1}`}
@@ -302,7 +302,7 @@ export function HomePage() {
           )}
         </div>
 
-        <div className="lg:col-span-5 rounded-2xl bg-[#151020] border border-white/10 p-6 sm:p-8 flex flex-col justify-between">
+        <div className="lg:col-span-5 rounded-2xl bg-[#0B0B0D] border border-white/10 p-6 sm:p-8 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 text-[#F5C451] mb-3">
               <ShieldCheck className="w-5 h-5" />

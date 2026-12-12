@@ -12,14 +12,14 @@ export function TimeMachineBar() {
   const { era, setEra } = useEra();
 
   return (
-    <div className="border-b border-white/10 bg-[#0C0916]/95 era-tm-bar">
+    <div className="border-b border-white/10 bg-[#08080A] era-tm-bar">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 whitespace-nowrap">
             <Clock className="w-3.5 h-3.5 text-[#F5C451]" />
             Time Machine:
           </span>
-          <div className="flex items-center gap-1 bg-[#080810] p-0.5 rounded-lg border border-white/10">
+          <div className="flex items-center gap-1 bg-black p-0.5 rounded-lg border border-white/15">
             {ERAS.map((item) => (
               <button
                 key={item.id}
@@ -27,8 +27,8 @@ export function TimeMachineBar() {
                 onClick={() => setEra(item.id)}
                 className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
                   era === item.id
-                    ? 'bg-[#F5C451] text-[#080810]'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-[#F5C451] text-black'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
                 {item.label}
@@ -77,7 +77,7 @@ export function TimeMachineBar() {
         )}
 
         {era === 'now' && (
-          <div className="text-xs text-slate-400 hidden sm:block">
+          <div className="text-xs text-slate-500 hidden sm:block">
             Present Era · Switch eras anytime
           </div>
         )}

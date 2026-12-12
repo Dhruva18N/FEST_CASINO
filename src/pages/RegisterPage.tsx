@@ -96,15 +96,15 @@ export function RegisterPage() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-14">
-      <div className="rounded-2xl bg-[#151020] border border-white/10 p-8 shadow-2xl">
+      <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-8">
         <h1 className="font-display text-2xl font-bold text-white mb-1">Join the Festival</h1>
         <p className="text-sm text-slate-400 mb-6">
           Register once to receive 1,000 virtual starting chips.
         </p>
 
         {error && (
-          <div className="mb-5 rounded-xl bg-rose-500/10 border border-rose-500/30 p-3.5 text-xs text-rose-200 flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+          <div className="mb-5 rounded-xl bg-red-500/10 border border-red-500/30 p-3.5 text-xs text-red-200 flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
             <div className="space-y-2">
               <p>{error}</p>
               {emailDisabledInAuth && (
@@ -112,7 +112,7 @@ export function RegisterPage() {
                   type="button"
                   disabled={loading}
                   onClick={handleGoogleRegister}
-                  className="px-3 py-1.5 rounded-lg bg-[#F5C451] text-[#080810] font-semibold hover:bg-[#f7cf6d] transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-[#F5C451] text-black font-semibold hover:bg-amber-300 transition-colors"
                 >
                   Register with Google Instead
                 </button>
@@ -125,7 +125,7 @@ export function RegisterPage() {
           type="button"
           disabled={loading}
           onClick={handleGoogleRegister}
-          className="w-full py-3 px-4 rounded-lg bg-[#F5C451] text-[#080810] text-sm font-semibold hover:bg-[#f7cf6d] transition-colors disabled:opacity-50"
+          className="w-full py-3 px-4 rounded-lg bg-[#F5C451] text-black text-sm font-semibold hover:bg-amber-300 transition-colors disabled:opacity-50"
         >
           Register with Google & Claim 1,000 Chips
         </button>
@@ -142,7 +142,7 @@ export function RegisterPage() {
               Full Name
             </label>
             <div className="relative">
-              <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+              <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
               <input
                 id="reg-name"
                 type="text"
@@ -151,7 +151,7 @@ export function RegisterPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Aarav Sharma"
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#080810] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#F5C451]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-black border border-white/15 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-[#F5C451]"
               />
             </div>
           </div>
@@ -161,7 +161,7 @@ export function RegisterPage() {
               Email Address
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+              <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
               <input
                 id="reg-email"
                 type="email"
@@ -170,7 +170,7 @@ export function RegisterPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@college.edu"
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#080810] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#F5C451]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-black border border-white/15 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-[#F5C451]"
               />
             </div>
           </div>
@@ -180,7 +180,7 @@ export function RegisterPage() {
               Department (Optional)
             </label>
             <div className="relative">
-              <Building2 className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+              <Building2 className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
               <input
                 id="reg-dept"
                 type="text"
@@ -188,7 +188,7 @@ export function RegisterPage() {
                 value={department}
                 onChange={(e) => setDepartment(e.target.value)}
                 placeholder="Computer Science"
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#080810] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#F5C451]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-black border border-white/15 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-[#F5C451]"
               />
             </div>
           </div>
@@ -199,7 +199,7 @@ export function RegisterPage() {
                 Password
               </label>
               <div className="relative">
-                <KeyRound className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                <KeyRound className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
                 <input
                   id="reg-pass"
                   type="password"
@@ -207,7 +207,7 @@ export function RegisterPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Min 6 chars"
-                  className="w-full pl-10 pr-3 py-2.5 rounded-lg bg-[#080810] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#F5C451]"
+                  className="w-full pl-10 pr-3 py-2.5 rounded-lg bg-black border border-white/15 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-[#F5C451]"
                 />
               </div>
             </div>
@@ -222,7 +222,7 @@ export function RegisterPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Repeat"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#080810] border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#F5C451]"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-black border border-white/15 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-[#F5C451]"
               />
             </div>
           </div>
@@ -230,7 +230,7 @@ export function RegisterPage() {
           <RunawayButton
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-lg bg-[#F5C451] text-[#080810] font-semibold text-sm hover:bg-[#f7cf6d] transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full py-2.5 px-4 rounded-lg bg-[#F5C451] text-black font-semibold text-sm hover:bg-amber-300 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {loading ? 'Creating Account...' : 'Create Account & Claim 1,000 Chips'}
             <ArrowRight className="w-4 h-4" />

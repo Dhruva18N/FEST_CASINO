@@ -147,7 +147,7 @@ export function AdminDashboardPage() {
           <h1 className="font-display text-3xl font-bold text-white">Casino Operations</h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 bg-[#151020] p-1 rounded-lg border border-white/10">
+        <div className="flex flex-wrap items-center gap-1.5 bg-[#0B0B0D] p-1 rounded-lg border border-white/10">
           {(
             [
               { id: 'PLAYERS', label: 'Players' },
@@ -161,7 +161,9 @@ export function AdminDashboardPage() {
               type="button"
               onClick={() => setTab(t.id)}
               className={`px-3.5 py-2 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
-                tab === t.id ? 'bg-[#F5C451] text-[#080810]' : 'text-slate-300 hover:text-white'
+                tab === t.id
+                  ? 'bg-[#F5C451] text-black font-semibold'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               {t.label}
@@ -172,27 +174,27 @@ export function AdminDashboardPage() {
 
       {/* Metrics */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-        <div className="rounded-xl bg-[#151020] border border-white/10 p-4">
+        <div className="rounded-xl bg-[#0B0B0D] border border-white/10 p-4">
           <div className="text-xs text-slate-400">Total Players</div>
           <div className="font-mono text-2xl font-bold text-white tabular-nums mt-1">{totalPlayers}</div>
         </div>
-        <div className="rounded-xl bg-[#151020] border border-white/10 p-4">
+        <div className="rounded-xl bg-[#0B0B0D] border border-white/10 p-4">
           <div className="text-xs text-slate-400">Active Players</div>
           <div className="font-mono text-2xl font-bold text-emerald-400 tabular-nums mt-1">{activePlayers}</div>
         </div>
-        <div className="rounded-xl bg-[#151020] border border-white/10 p-4">
+        <div className="rounded-xl bg-[#0B0B0D] border border-[#F5C451]/35 p-4">
           <div className="text-xs text-slate-400">Chips in Circulation</div>
           <div className="font-mono text-2xl font-bold text-[#F5C451] tabular-nums mt-1">
             {totalChips.toLocaleString()}
           </div>
         </div>
-        <div className="rounded-xl bg-[#151020] border border-white/10 p-4">
+        <div className="rounded-xl bg-[#0B0B0D] border border-white/10 p-4">
           <div className="text-xs text-slate-400">Games Played</div>
           <div className="font-mono text-2xl font-bold text-white tabular-nums mt-1">{totalGames}</div>
         </div>
-        <div className="rounded-xl bg-[#151020] border border-white/10 p-4">
+        <div className="rounded-xl bg-[#0B0B0D] border border-white/10 p-4">
           <div className="text-xs text-slate-400">Enabled Tables</div>
-          <div className="font-mono text-2xl font-bold text-purple-300 tabular-nums mt-1">
+          <div className="font-mono text-2xl font-bold text-[#F5C451] tabular-nums mt-1">
             {activeTables} / {tables.length}
           </div>
         </div>
@@ -200,17 +202,17 @@ export function AdminDashboardPage() {
 
       {/* Players Tab */}
       {tab === 'PLAYERS' && (
-        <div className="rounded-2xl bg-[#151020] border border-white/10 p-6 space-y-5">
+        <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <h2 className="font-display text-xl font-bold text-white">Player Management</h2>
             <div className="relative w-full sm:w-72">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+              <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-2.5" />
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search name, email, or UID..."
-                className="w-full pl-10 pr-4 py-2 rounded-lg bg-[#080810] border border-white/15 text-sm text-white focus:outline-none focus:border-[#F5C451]"
+                className="w-full pl-10 pr-4 py-2 rounded-lg bg-black border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#F5C451]"
               />
             </div>
           </div>
@@ -219,14 +221,14 @@ export function AdminDashboardPage() {
             {filteredPlayers.map((p) => (
               <div
                 key={p.uid}
-                className="rounded-xl bg-[#080810] border border-white/10 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                className="rounded-xl bg-black border border-white/10 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-white">{p.name}</span>
                     <span
-                      className={`text-xs font-medium ${
-                        p.status === 'active' ? 'text-emerald-400' : 'text-rose-400'
+                      className={`text-xs font-semibold ${
+                        p.status === 'active' ? 'text-emerald-400' : 'text-red-400'
                       }`}
                     >
                       · {p.status}
@@ -234,7 +236,7 @@ export function AdminDashboardPage() {
                   </div>
                   <div className="text-xs text-slate-400 truncate">
                     {p.email} · {p.department || 'General'} · Balance:{' '}
-                    <span className="font-mono text-[#F5C451]">{p.chips.toLocaleString()}</span>
+                    <span className="font-mono font-semibold text-[#F5C451]">{p.chips.toLocaleString()}</span>
                   </div>
                 </div>
 
@@ -244,19 +246,19 @@ export function AdminDashboardPage() {
                     placeholder="+/- chips"
                     value={chipDeltaMap[p.uid] ?? ''}
                     onChange={(e) => setChipDeltaMap((prev) => ({ ...prev, [p.uid]: e.target.value }))}
-                    className="w-28 px-2.5 py-1.5 rounded-lg bg-[#151020] border border-white/15 text-xs font-mono text-white"
+                    className="w-28 px-2.5 py-1.5 rounded-lg bg-[#0B0B0D] border border-white/15 text-xs font-mono text-white placeholder:text-slate-500"
                   />
                   <input
                     type="text"
                     placeholder="Audit reason"
                     value={reasonMap[p.uid] ?? ''}
                     onChange={(e) => setReasonMap((prev) => ({ ...prev, [p.uid]: e.target.value }))}
-                    className="w-40 px-2.5 py-1.5 rounded-lg bg-[#151020] border border-white/15 text-xs text-white"
+                    className="w-40 px-2.5 py-1.5 rounded-lg bg-[#0B0B0D] border border-white/15 text-xs text-white placeholder:text-slate-500"
                   />
                   <button
                     type="button"
                     onClick={() => handleAdjustChips(p)}
-                    className="px-3 py-1.5 rounded-lg bg-[#F5C451] text-[#080810] text-xs font-semibold hover:bg-[#f7cf6d]"
+                    className="px-3 py-1.5 rounded-lg bg-[#F5C451] text-black text-xs font-semibold hover:bg-yellow-300"
                   >
                     Adjust Chips
                   </button>
@@ -265,8 +267,8 @@ export function AdminDashboardPage() {
                     onClick={() => handleToggleBan(p)}
                     className={`px-3 py-1.5 rounded-lg border text-xs font-semibold ${
                       p.status === 'active'
-                        ? 'border-rose-500/40 text-rose-300 hover:bg-rose-500/10'
-                        : 'border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10'
+                        ? 'border-red-500/40 bg-red-500/10 text-red-400 hover:bg-red-500/20'
+                        : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20'
                     }`}
                   >
                     {p.status === 'active' ? 'Ban' : 'Unban'}
@@ -280,13 +282,13 @@ export function AdminDashboardPage() {
 
       {/* Tables Tab */}
       {tab === 'TABLES' && (
-        <div className="rounded-2xl bg-[#151020] border border-white/10 p-6 space-y-4">
+        <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6 space-y-4">
           <h2 className="font-display text-xl font-bold text-white">Table Management</h2>
           <div className="space-y-3">
             {tables.map((t) => (
               <div
                 key={t.tableId}
-                className="rounded-xl bg-[#080810] border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="rounded-xl bg-black border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div>
                   <div className="font-semibold text-white">{t.name}</div>
@@ -304,12 +306,12 @@ export function AdminDashboardPage() {
                     onChange={(e) =>
                       setCapacityMap((prev) => ({ ...prev, [t.tableId]: e.target.value }))
                     }
-                    className="w-20 px-2.5 py-1.5 rounded-lg bg-[#151020] border border-white/15 text-xs font-mono text-white"
+                    className="w-20 px-2.5 py-1.5 rounded-lg bg-[#0B0B0D] border border-white/15 text-xs font-mono text-white"
                   />
                   <button
                     type="button"
                     onClick={() => handleTableSave(t, t.enabled)}
-                    className="px-3 py-1.5 rounded-lg bg-[#F5C451] text-[#080810] text-xs font-semibold"
+                    className="px-3 py-1.5 rounded-lg bg-[#F5C451] text-black text-xs font-semibold hover:bg-yellow-300"
                   >
                     Update Capacity
                   </button>
@@ -318,8 +320,8 @@ export function AdminDashboardPage() {
                     onClick={() => handleTableSave(t, !t.enabled)}
                     className={`px-3 py-1.5 rounded-lg border text-xs font-semibold ${
                       t.enabled
-                        ? 'border-rose-500/40 text-rose-300'
-                        : 'border-emerald-500/40 text-emerald-300'
+                        ? 'border-red-500/40 bg-red-500/10 text-red-400 hover:bg-red-500/20'
+                        : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20'
                     }`}
                   >
                     {t.enabled ? 'Disable' : 'Enable'}
@@ -334,20 +336,20 @@ export function AdminDashboardPage() {
       {/* Ledger Tab */}
       {tab === 'LEDGER' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="rounded-2xl bg-[#151020] border border-white/10 p-6">
+          <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6">
             <h2 className="font-display text-lg font-bold text-white mb-4">Recent Transactions</h2>
             <div className="divide-y divide-white/10 max-h-[480px] overflow-y-auto">
               {transactions.map((tx) => (
                 <div key={tx.transactionId} className="py-2.5 flex items-center justify-between gap-3 text-xs">
                   <div className="min-w-0">
-                    <div className="text-white font-medium">{tx.type}</div>
+                    <div className="text-slate-200 font-medium">{tx.type}</div>
                     <div className="text-slate-400 truncate">
                       Player: {tx.playerId} · {tx.note}
                     </div>
                   </div>
                   <div
                     className={`font-mono font-bold tabular-nums ${
-                      tx.amount >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                      tx.amount >= 0 ? 'text-emerald-400' : 'text-red-400'
                     }`}
                   >
                     {tx.amount > 0 ? `+${tx.amount}` : tx.amount}
@@ -357,13 +359,13 @@ export function AdminDashboardPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#151020] border border-white/10 p-6">
+          <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6">
             <h2 className="font-display text-lg font-bold text-white mb-4">Recent Games</h2>
             <div className="divide-y divide-white/10 max-h-[480px] overflow-y-auto">
               {games.map((g) => (
                 <div key={g.gameId} className="py-2.5 flex items-center justify-between gap-3 text-xs">
                   <div className="min-w-0">
-                    <div className="text-white font-medium">
+                    <div className="text-slate-200 font-medium">
                       {g.gameType} · {g.outcome}
                     </div>
                     <div className="text-slate-400 truncate">
@@ -372,7 +374,7 @@ export function AdminDashboardPage() {
                   </div>
                   <div
                     className={`font-mono font-bold tabular-nums ${
-                      g.profit >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                      g.profit >= 0 ? 'text-emerald-400' : 'text-red-400'
                     }`}
                   >
                     {g.profit > 0 ? `+${g.profit}` : g.profit}
@@ -386,7 +388,7 @@ export function AdminDashboardPage() {
 
       {/* Logs Tab */}
       {tab === 'LOGS' && (
-        <div className="rounded-2xl bg-[#151020] border border-white/10 p-6">
+        <div className="rounded-2xl bg-[#0B0B0D] border border-white/10 p-6">
           <h2 className="font-display text-xl font-bold text-white mb-4">Admin Audit Logs</h2>
           {logs.length === 0 ? (
             <div className="py-10 text-center text-sm text-slate-400">No admin actions logged yet.</div>
@@ -396,8 +398,8 @@ export function AdminDashboardPage() {
                 <div key={log.id || idx} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                   <div>
                     <span className="font-mono font-semibold text-[#F5C451]">{log.action}</span>
-                    <span className="text-slate-400 mx-2">·</span>
-                    <span className="text-white">{log.details}</span>
+                    <span className="text-slate-600 mx-2">·</span>
+                    <span className="text-slate-200">{log.details}</span>
                   </div>
                   <div className="text-slate-400 font-mono">
                     Target: {log.targetPlayerId} · By: {log.adminEmail}

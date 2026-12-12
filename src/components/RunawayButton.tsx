@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMascot } from '../context/MascotContext';
 
@@ -28,13 +28,36 @@ const JUMP_OFFSETS = [
   { x: 110, y: 36 },
 ];
 
+const RETURN_DELAY_MS = 320;
+
 export function RunawayButton(props: RunawayButtonProps) {
   const { notifyRunaway } = useMascot();
   const [evades, setEvades] = useState(0);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [isReturning, setIsReturning] = useState(false);
   const [hasSurrendered, setHasSurrendered] = useState(false);
+  const returnTimerRef = useRef<number | null>(null);
 
-  const handleMouseEnter = () => {
+  useEffect(() => {
+    return () => {
+      if (returnTimerRef.current !== null) {
+        window.clearTimeout(returnTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (props.disabled) {
+      if (returnTimerRef.current !== null) {
+        window.clearTimeout(returnTimerRef.current);
+        returnTimerRef.current = null;
+      }
+      setOffset({ x: 0, y: 0 });
+      setIsReturning(false);
+    }
+  }, [props.disabled]);
+
+  const triggerEvade = () => {
     if (props.disabled) return;
     if (evades < 3) {
       const nextJump = JUMP_OFFSETS[evades] || { x: 80, y: -30 };
@@ -42,13 +65,32 @@ export function RunawayButton(props: RunawayButtonProps) {
       setEvades(nextCount);
       setOffset(nextJump);
       notifyRunaway('EVADE');
-    } else if (!hasSurrendered) {
+
+      if (nextCount === 3) {
+        setIsReturning(true);
+        if (returnTimerRef.current !== null) {
+          window.clearTimeout(returnTimerRef.current);
+        }
+        returnTimerRef.current = window.setTimeout(() => {
+          returnTimerRef.current = null;
+          setOffset({ x: 0, y: 0 });
+          setIsReturning(false);
+          setHasSurrendered(true);
+          notifyRunaway('SURRENDER');
+        }, RETURN_DELAY_MS);
+      }
+    } else if (!isReturning && !hasSurrendered) {
+      setOffset({ x: 0, y: 0 });
       setHasSurrendered(true);
       notifyRunaway('SURRENDER');
     }
   };
 
-  const isEvading = evades < 3 && !props.disabled;
+  const handleMouseEnter = () => {
+    triggerEvade();
+  };
+
+  const isEvading = (evades < 3 || isReturning) && !props.disabled;
 
   const style: React.CSSProperties = {
     transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
@@ -61,9 +103,19 @@ export function RunawayButton(props: RunawayButtonProps) {
       <Link
         to={to}
         data-runaway-evading={isEvading ? 'true' : 'false'}
+        data-runaway-evades={evades}
         onMouseEnter={handleMouseEnter}
         onClick={(e) => {
-          if (evades >= 3 && !hasSurrendered) {
+          // Keep full keyboard (Tab + Enter) access (e.detail === 0), while requiring
+          // all 3 dodges and return-to-origin before pointer clicks trigger navigation.
+          if (e.detail > 0 && isEvading) {
+            e.preventDefault();
+            e.stopPropagation();
+            triggerEvade();
+            return;
+          }
+          if (evades >= 3 && !isReturning && !hasSurrendered) {
+            setOffset({ x: 0, y: 0 });
             setHasSurrendered(true);
             notifyRunaway('SURRENDER');
           }
@@ -83,9 +135,19 @@ export function RunawayButton(props: RunawayButtonProps) {
       type={type}
       disabled={disabled}
       data-runaway-evading={isEvading ? 'true' : 'false'}
+      data-runaway-evades={evades}
       onMouseEnter={handleMouseEnter}
       onClick={(e) => {
-        if (evades >= 3 && !hasSurrendered) {
+        // Keep full keyboard (Tab + Enter/Space) access (e.detail === 0), while requiring
+        // all 3 dodges and return-to-origin before pointer clicks activate the button.
+        if (e.detail > 0 && isEvading) {
+          e.preventDefault();
+          e.stopPropagation();
+          triggerEvade();
+          return;
+        }
+        if (evades >= 3 && !isReturning && !hasSurrendered) {
+          setOffset({ x: 0, y: 0 });
           setHasSurrendered(true);
           notifyRunaway('SURRENDER');
         }
